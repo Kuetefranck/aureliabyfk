@@ -149,6 +149,11 @@ nav a.cta{color:var(--night);background:var(--gold)}
 .gal figcaption b{display:block;color:var(--ivory);font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600}
 .brands{margin-top:44px;padding-top:26px;border-top:1px solid #C8A96A55}
 .brands h3{color:var(--gold);font-size:24px}
+.fold{margin-top:26px;padding-top:0}.fold+.fold{margin-top:0}.fold[open]{padding-bottom:28px}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary h3{margin:0}.fold summary::after{content:"+";color:var(--gold);font-size:28px;line-height:1}.fold[open] summary::after{content:"–"}
+.fold summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .brands ul{display:flex;flex-wrap:wrap;gap:10px 0;margin:8px 0 0;padding:0;list-style:none}
 .brands li{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,2.4vw,28px);color:var(--ivory);padding-right:22px;margin-right:22px;border-right:1px solid #C8A96A55}
 .brands li:last-child{border:0}
@@ -436,19 +441,19 @@ nav{order:1}.langsel{order:2;display:block}
   </div>
   <div class="gal" id="gal" tabindex="0" aria-label="Featured residences"></div>
   <div class="wrap">
-    <div class="brands">
-      <h3>Branded residences I present</h3>
+    <p class="fine" style="margin-top:22px">Images are developer renderings of projects I advise on. Brand names belong to their owners. Availability on request.</p>
+    <details class="brands fold">
+      <summary><h3>Branded residences I present</h3></summary>
       <ul id="brands"></ul>
-    </div>
-    <p class="fine" style="margin-top:14px">Images are developer renderings of projects I advise on. Brand names belong to their owners. Availability on request.</p>
-    <div class="brands devs">
-      <h3>Developer partners</h3>
+    </details>
+    <details class="brands devs fold">
+      <summary><h3>Developer partners</h3></summary>
       <p class="devlead">I work with the UAE’s leading developers, so you have priority access to their best projects. My advice stays independent: I recommend the project that fits you, not the developer.</p>
       <div class="devg">
         <div><h4>Luxury developers</h4><ul id="devL"></ul></div>
         <div><h4>Leading developers across the UAE</h4><ul id="devV"></ul></div>
       </div>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -622,17 +627,10 @@ nav{order:1}.langsel{order:2;display:block}
   const brands = ['Baccarat Residences','Four Seasons Private Residences Abu Dhabi','Dorchester Collection by Omniyat','Mondrian Al Marjan Island','JW Marriott Residences Yas Island','Waterfront by Missoni','Cavalli Casa Tower','Solaya'];
   const gal = [
     ['img/baccarat-pool.jpg','Rooftop pool terrace facing the Burj Khalifa','Baccarat Residences','Downtown Dubai'],
-    ['img/baccarat-terrace.jpg','Penthouse terrace with a lounge and a view of the Burj Khalifa','Baccarat Residences','Downtown Dubai'],
-    ['img/baccarat-living.jpg','Residence living and dining room with a view of the Burj Khalifa','Baccarat Residences','Downtown Dubai'],
     ['img/sky-villa-rak.jpg','Sky villa living room with a double-height window and sea view','Sky villas','Al Marjan Island, Ras Al Khaimah'],
     ['img/four-seasons-saadiyat-beach.jpg','Low-rise residences set in the dunes along Saadiyat Beach','Four Seasons Private Residences','Saadiyat Beach, Abu Dhabi'],
-    ['img/four-seasons-saadiyat-dusk.jpg','Aerial view of beachfront villas and residences at dusk','Beachfront villas at dusk','Saadiyat Beach, Abu Dhabi'],
-    ['img/garden-residence-dubai.jpg','Garden residence with a private pool overlooking the sea','Beachfront garden residences','Dubai'],
     ['img/penthouse-dubai.jpg','Penthouse living room with the Dubai skyline beyond','Skyline penthouses','Dubai'],
-    ['img/yas-island-abudhabi.jpg','Residences between the beach and the golf course at sunset','Golf & beach residences','Yas Island, Abu Dhabi'],
-    ['img/dining-rak.jpg','Dining room with sculptural chairs and a sea panorama','Sea-view residences','Al Marjan Island, Ras Al Khaimah'],
-    ['img/living-dubai.jpg','Living room with sweeping sea views','Waterfront apartments','Dubai'],
-    ['img/facade-dubai.jpg','Beachfront building with sea-facing terraces','Signature architecture','Dubai']
+    ['img/yas-island-abudhabi.jpg','Residences between the beach and the golf course at sunset','Golf & beach residences','Yas Island, Abu Dhabi']
   ];
   const steps = [
     ['Private conversation','We talk about how you live, what you want to own and why — in person, by phone or by WhatsApp.'],
