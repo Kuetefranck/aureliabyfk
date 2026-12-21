@@ -126,7 +126,10 @@ nav a.cta{color:var(--night);background:var(--gold)}
 .devlead{font-size:16px;color:#cfc8b8;max-width:780px;margin:10px 0 0}
 .devg{display:grid;grid-template-columns:1fr 1.4fr;gap:30px 56px;margin-top:26px}
 .devg h4{font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
-.devs li{font-size:clamp(20px,2vw,24px)}
+.devs ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:12px}
+.devs ul li,[dir=rtl] .devs ul li{border:0;padding:0 10px;margin:0;background:#F6F1E7;height:80px;display:flex;align-items:center;justify-content:center;border-radius:2px;box-shadow:inset 0 0 0 1px #C8A96A40}
+.devs li img{max-width:100%;max-height:46px;object-fit:contain;mix-blend-mode:multiply}
+.devs li span{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:#0D1B17;letter-spacing:.04em}
 @media(max-width:800px){.devg{grid-template-columns:1fr}}
 .brands li.more{
 font-family:Manrope,sans-serif;font-size:16px;color:#cfc8b8;align-self:center}
@@ -547,11 +550,12 @@ nav{order:1}.langsel{order:2;display:block}
     ['Do you work with international clients?','Yes. Most of the investors I work with are international, with clients from Italy, Switzerland and the rest of Europe, from across Africa and from Asia. I speak English and French, and I can guide you through every step from wherever you live.'],
     ['Do you manage properties after purchase?','Yes. I can arrange leasing, maintenance, inspections and regular reporting so your property is cared for while you are away.']
   ];
-  const devL = ['Omniyat','Ellington Properties','Meraas','Sobha Realty','Aldar','H&amp;H Development','Modon'];
-  const devV = ['Emaar','DAMAC','Nakheel','Binghatti','Danube Properties','Azizi Developments','Samana Developers','Imtiaz Developments','Object 1','Arada'];
+  const devL = [['Omniyat','omniyat'],['Ellington Properties','ellington'],['Meraas','meraas'],['Sobha Realty','sobha'],['Aldar','aldar'],['H&amp;H Development','hh'],['Modon']];
+  const devV = [['Emaar','emaar'],['DAMAC','damac'],['Nakheel','nakheel'],['Binghatti','binghatti'],['Danube Properties','danube'],['Azizi Developments','azizi'],['Samana Developers','samana'],['Imtiaz Developments','imtiaz'],['Object 1'],['Arada','arada'],['Dubai Properties','dubai-properties'],['Wasl Properties','wasl']];
+  const tile = ([n,f]) => `<li>${f ? `<img src="img/dev/${f}.png" alt="${n}" loading="lazy">` : `<span>${n}</span>`}</li>`;
   const $ = id => document.getElementById(id);
-  $('devL').innerHTML = devL.map(b => `<li>${b}</li>`).join('');
-  $('devV').innerHTML = devV.map(b => `<li>${b}</li>`).join('');
+  $('devL').innerHTML = devL.map(tile).join('');
+  $('devV').innerHTML = devV.map(tile).join('');
   $('svc').innerHTML = svc.map(([i,im,t,d,l]) => `<div class="svc"><img class="ph" src="${im}" alt="" loading="lazy"><div class="in">${ic[i]}<h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
   $('em').innerHTML = em.map(([im,al,t,d]) => `<article><img src="${im}" alt="${al}" loading="lazy"><div class="in"><h3>${t}</h3><p>${d}</p></div></article>`).join('');
   $('brands').innerHTML = brands.map(b => `<li>${b}</li>`).join('') + '<li class="more">and many more from the UAE’s top developers, including Modon</li>';
