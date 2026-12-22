@@ -347,6 +347,21 @@ nav{order:1}.sels{order:2;display:flex;gap:6px;margin-inline-start:auto}.langsel
 [dir=rtl] .step{border-right:0;border-left:1px solid var(--line);padding-left:22px;padding-right:22px}[dir=rtl] .step:first-child{padding-right:0}[dir=rtl] .step:last-child{border-left:0}
 [dir=rtl] .langsel select{background-position:left 10px center;padding:0 12px 0 28px}
 @media(max-width:480px){header .wrap{column-gap:8px}.logo{font-size:19px;gap:8px}.langsel select{padding:0 20px 0 8px;background-position:right 6px center;letter-spacing:.04em}[dir=rtl] .langsel select{padding:0 8px 0 20px;background-position:left 6px center}#lang{width:98px;text-overflow:ellipsis}}
+
+/* language menus with flags: they stand in for the plain menus, which stay on the page for visitors without JavaScript */
+.lm{position:relative;display:block}.lm~select{display:none!important}
+.lm img,.gd .lm img{display:block;flex:none;width:20px;height:20px;border-radius:50%;object-fit:cover;aspect-ratio:1}
+.lm button{display:flex;align-items:center;gap:9px;width:100%;margin:0;text-align:start;cursor:pointer;border-radius:0;color:var(--ivory);background:transparent;border:1px solid #C8A96A88;font:700 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding:0 12px;min-height:40px}
+.lm button::after{content:"";margin-inline-start:auto;border:5px solid transparent;border-top:6px solid var(--gold);border-bottom:0}
+.lm button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lm .abbr{display:none}
+.lm ul{position:absolute;z-index:20;top:calc(100% + 4px);inset-inline-end:0;min-width:100%;max-height:min(66vh,560px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px 0;list-style:none;background:#0D1B17;color:#F6F1E7;border:1px solid var(--gold);box-shadow:0 14px 34px #0007}
+.lm ul[hidden]{display:none}.lm ul:focus{outline:0}
+.lm li{display:flex;align-items:center;gap:12px;margin:0;padding:0 18px 0 14px;min-height:44px;font:600 15px Manrope,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer}
+.lm li.on{background:#C8A96A33}.lm li[aria-selected=true]{color:var(--gold)}
+.gd .lm button{min-height:52px;padding:0 14px;background:#fff;color:#0e1a16;border-color:var(--gold);font:600 16px Manrope,sans-serif;letter-spacing:0;text-transform:none}
+.gd .lm ul{top:auto;bottom:calc(100% + 4px);max-height:300px}
+@media(max-width:480px){.langsel .lm button{padding:0 8px;gap:7px;letter-spacing:.04em}.langsel .lm .full{display:none}.langsel .lm .abbr{display:inline}}
 @media(max-width:700px){[dir=rtl] .step{border-left:0;padding-right:0}}
 :lang(zh) h1 em,:lang(zh) h2 em,:lang(ja) h1 em,:lang(ja) h2 em,:lang(hi) h1 em,:lang(hi) h2 em{font-style:normal}
 :lang(hi) .eye,:lang(hi) nav a,:lang(hi) .btn,:lang(hi) .sigp .tags{letter-spacing:0}
@@ -1226,6 +1241,78 @@ try { const c = localStorage.getItem('currency'); if (Object.hasOwn(FX.per, c)) 
   });
   new MutationObserver(show).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
   show(); today();
+}
+</script>
+<script>
+{
+  // Language menus with flags. Each one drives the plain menu behind it, so everything that listens to that menu still works.
+  const FLAG = {en: 'gb', fr: 'fr', es: 'es', pt: 'br', it: 'it', de: 'de', ro: 'ro', ru: 'ru', ar: 'ae', hi: 'in', zh: 'cn', ja: 'jp'};
+  const make = (tag, props) => Object.assign(document.createElement(tag), props);
+  const flag = l => make('img', {src: `img/flags/${FLAG[l]}.svg`, alt: '', width: 20, height: 20});
+  [document.getElementById('lang'), ...document.querySelectorAll('.dl[data-guide] select')].forEach((s, n) => {
+    const box = make('div', {className: 'lm'}), btn = make('button', {type: 'button'}), ul = make('ul', {id: `lm${n}`, role: 'listbox', tabIndex: -1, hidden: true});
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-controls', ul.id);
+    const items = [...s.options].map((o, i) => {
+      const li = make('li', {id: `lm${n}-${i}`, role: 'option', lang: o.value});
+      li.append(make('span', {textContent: o.text}));
+      li.addEventListener('click', () => choose(i));
+      li.addEventListener('pointermove', () => mark(i, true));
+      return li;
+    });
+    ul.append(...items);
+    // The menu sits inside a <label>, which would otherwise pass each click on to the button and reopen the list
+    ul.addEventListener('click', e => e.preventDefault());
+    box.append(btn, ul);
+    s.before(box);
+    let on = 0, typed = '', last = 0;
+    const mark = (i, still) => {
+      on = Math.max(0, Math.min(items.length - 1, i));
+      items.forEach((li, k) => li.classList.toggle('on', k === on));
+      ul.setAttribute('aria-activedescendant', items[on].id);
+      if (!still) items[on].scrollIntoView({block: 'nearest'});
+    };
+    const show = () => {
+      const o = s.selectedOptions[0], label = s.getAttribute('aria-label') || 'Language';
+      btn.replaceChildren(flag(o.value), make('span', {className: 'full', textContent: o.text}), make('span', {className: 'abbr', textContent: o.value.toUpperCase()}));
+      btn.setAttribute('aria-label', `${label}: ${o.text}`);
+      ul.setAttribute('aria-label', label);
+      items.forEach((li, i) => li.setAttribute('aria-selected', i === s.selectedIndex));
+    };
+    const toggle = open => {
+      if (open && items[0].childElementCount === 1) items.forEach(li => li.prepend(flag(li.lang)));
+      ul.hidden = !open;
+      btn.setAttribute('aria-expanded', open);
+      if (open) { ul.focus({preventScroll: true}); mark(s.selectedIndex); }
+    };
+    const choose = i => {
+      toggle(false); btn.focus({preventScroll: true});
+      if (i !== s.selectedIndex) { s.selectedIndex = i; s.dispatchEvent(new Event('change', {bubbles: true})); }
+      show();
+    };
+    btn.addEventListener('click', () => toggle(ul.hidden));
+    // Keep the focus on the list, so that pressing the button again closes it
+    btn.addEventListener('pointerdown', e => { if (!ul.hidden) e.preventDefault(); });
+    btn.addEventListener('mousedown', e => { if (!ul.hidden) e.preventDefault(); });
+    btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); toggle(true); } });
+    ul.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) toggle(false); });
+    ul.addEventListener('keydown', e => {
+      const to = {ArrowDown: on + 1, ArrowUp: on - 1, Home: 0, End: items.length - 1}[e.key];
+      if (to !== undefined) mark(to);
+      else if (e.key === 'Enter' || e.key === ' ') choose(on);
+      else if (e.key === 'Escape') { toggle(false); btn.focus(); }
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        typed = e.timeStamp - last < 700 ? typed + e.key.toLowerCase() : e.key.toLowerCase();
+        last = e.timeStamp;
+        const i = [...s.options].findIndex(o => o.text.toLowerCase().startsWith(typed));
+        if (i >= 0) mark(i);
+      } else return;
+      e.preventDefault();
+    });
+    s.addEventListener('change', show);
+    new MutationObserver(show).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+    toggle(false); show();
+  });
 }
 </script>
 </body>
