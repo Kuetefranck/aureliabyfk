@@ -401,8 +401,9 @@ nav{order:1}.sels{order:2;display:flex;gap:6px;margin-inline-start:auto}.langsel
     <label class="langsel"><span class="vh">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="it">Italiano</option><option value="de">Deutsch</option><option value="ro">Română</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="ja">日本語</option></select></label></div>
     <nav aria-label="Main">
       <a href="#services">Services</a>
-      <a href="#residences">Residences</a>
+      <a href="#market">Market</a>
       <a href="#signature">Signature homes</a>
+      <a href="#residences">Residences</a>
       <a href="#family-office">Family office</a>
       <a href="#reviews">Reviews</a>
       <a class="cta" href="#contact">Private enquiry</a>
@@ -444,27 +445,6 @@ nav{order:1}.sels{order:2;display:flex;gap:6px;margin-inline-start:auto}.langsel
   </div>
 </section>
 
-<section class="band dark" id="reviews">
-  <div class="wrap">
-    <div class="eye">Testimonials</div><h2>What clients say</h2>
-    <p class="lead">Google reviews from clients I advised during my years with leading Dubai agencies. Names are kept private.</p>
-    <div class="revs" id="revs"></div>
-  </div>
-</section>
-
-<section class="band sig-band" id="signature">
-  <div class="wrap">
-    <div class="eye">Signature homes</div>
-    <h2>The very top <em>of the market</em></h2>
-    <p class="lead">Ultra-prime villas and penthouses are among the rarest and most valuable homes in the UAE. Many of them change hands privately and never appear online — this is where my network makes the difference.</p>
-    <div class="sigs">
-      <figure class="sigp"><img src="img/four-seasons-saadiyat-dusk.jpg" alt="Beachfront villas and residences at dusk on Saadiyat Island" loading="lazy"><figcaption class="in"><h3>Ultra-prime villas</h3><p>Beachfront mansions on the fronds of Palm Jumeirah, private-island estates on Jumeirah Bay, Emirates Hills villas facing the golf course and beachfront villas on Saadiyat Island.</p><div class="tags">Palm Jumeirah · Jumeirah Bay · Emirates Hills · Saadiyat Island</div></figcaption></figure>
-      <figure class="sigp"><img src="img/baccarat-terrace.jpg" alt="Penthouse terrace with a lounge and a view of the Burj Khalifa" style="object-position:8% 50%" loading="lazy"><figcaption class="in"><h3>Trophy penthouses</h3><p>Full-floor and duplex penthouses crowning the most prestigious branded towers, with private pools, panoramic terraces and views across the sea and the skyline.</p><div class="tags">Palm Jumeirah · Downtown Dubai · Dubai Marina · Al Marjan Island</div></figcaption></figure>
-    </div>
-    <div class="signote"><p>Viewings by appointment only. Off-market homes are presented privately to qualified buyers.</p><a class="btn" href="#contact">Request a private presentation</a></div>
-  </div>
-</section>
-
 <section class="band dark" id="services">
   <div class="wrap">
     <div class="eye">Services</div><h2>How I can help</h2>
@@ -478,52 +458,6 @@ nav{order:1}.sels{order:2;display:flex;gap:6px;margin-inline-start:auto}.langsel
     <div class="eye">Coverage</div><h2>Across the Emirates</h2>
     <p class="lead">Based in Dubai, I work across the whole of the UAE, wherever the right home or opportunity is.</p>
     <div class="em" id="em"></div>
-  </div>
-</section>
-
-<section class="band dark" id="residences">
-  <div class="wrap">
-    <div class="ghead">
-      <div><div class="eye">Portfolio</div><h2>Featured residences</h2><p class="lead">A glimpse of the homes and projects I present to clients.</p></div>
-      <div class="arrows"><button class="arr" id="prev" aria-label="Previous">‹</button><button class="arr" id="next" aria-label="Next">›</button></div>
-    </div>
-  </div>
-  <div class="gal" id="gal" tabindex="0" aria-label="Featured residences"></div>
-  <div class="wrap">
-    <p class="fine" style="margin-top:22px">Images are developer renderings of projects I advise on. Brand names belong to their owners. Availability on request.</p>
-    <details class="brands fold">
-      <summary><h3>Branded residences I present</h3></summary>
-      <ul id="brands"></ul>
-    </details>
-    <details class="brands devs fold">
-      <summary><h3>Developer partners</h3></summary>
-      <p class="devlead">I work with the UAE’s leading developers, so you have priority access to their best projects. My advice stays independent: I recommend the project that fits you, not the developer.</p>
-      <div class="devg">
-        <div><h4>Luxury developers</h4><ul id="devL"></ul></div>
-        <div><h4>Leading developers across the UAE</h4><ul id="devV"></ul></div>
-      </div>
-    </details>
-  </div>
-</section>
-
-<section class="band sig-band" id="invest">
-  <div class="wrap">
-    <div class="eye">Investor tools</div><h2>Plan your investment</h2>
-    <p class="lead">Estimate the yield of a property in a few seconds, then download the free guide that fits your project.</p>
-    <div class="calc">
-      <div>
-        <h3>Yield calculator</h3>
-        <div class="flds"><label>Property price (AED)<input id="c-price" inputmode="decimal" autocomplete="off" value="5,000,000"></label><label>Yearly rent (AED)<input id="c-rent" inputmode="decimal" autocomplete="off" value="300,000"></label><label>Yearly charges (AED)<input id="c-cost" inputmode="decimal" autocomplete="off" value="50,000"></label><label>Registration fee (%)<input id="c-fee" inputmode="decimal" autocomplete="off" value="4"></label></div>
-        <p class="note">The figures shown are an example: replace them with yours. This is an estimate, not financial advice. It leaves out trustee and agency fees, mortgage costs and empty months. The registration fee is 4% in Dubai and differs in other emirates.</p>
-        <p class="note" data-fx></p>
-      </div>
-      <div class="out">
-        <dl class="res" aria-live="polite"><div class="big"><dt>Gross yield</dt><dd id="r-gross">6.0%</dd></div><div class="big"><dt>Net yield</dt><dd id="r-net">4.8%</dd></div><div><dt>Registration fee</dt><dd><bdi id="r-fee">AED 200,000</bdi></dd></div><div><dt>Price plus fee</dt><dd><bdi id="r-total">AED 5,200,000</bdi></dd></div></dl>
-        <div class="btns"><a class="btn main" id="c-send" href="https://wa.me/971585776984">Discuss these figures</a></div>
-      </div>
-    </div>
-    <h3 class="gh">Free guides</h3>
-    <div class="gds"><article class="gd"><img src="img/baccarat-pool.jpg" alt="" loading="lazy"><div class="in"><h3>How to buy an off-plan property in Dubai</h3><p>Step by step, from the first viewing to handover: costs, documents, payment protection and the Golden Visa. Free PDF, in 12 languages.</p><div class="dl" data-guide="buy-off-plan-dubai"><label><span class="glab">Guide language</span><select><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="pt" lang="pt">Português</option><option value="it" lang="it">Italiano</option><option value="de" lang="de">Deutsch</option><option value="ro" lang="ro">Română</option><option value="ru" lang="ru">Русский</option><option value="ar" lang="ar">العربية</option><option value="hi" lang="hi">हिन्दी</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option></select></label><a class="btn main" href="guides/franck-kuete-buy-off-plan-dubai-en.pdf" download hreflang="en">Download PDF</a></div><a class="gq" href="https://wa.me/971585776984?text=Hello%20Franck%2C%20I%20have%20a%20question%20about%20your%20guide%20%E2%80%9CHow%20to%20buy%20an%20off-plan%20property%20in%20Dubai%E2%80%9D.">Questions? Let’s talk on WhatsApp</a></div></article><article class="gd"><img src="img/four-seasons-saadiyat-dusk.jpg" alt="" loading="lazy"><div class="in"><h3>The UAE Off-Plan Opportunity</h3><p>Dubai, Abu Dhabi and Al Marjan Island: prices, prime locations, developers and returns. Free PDF, in 12 languages.</p><div class="dl" data-guide="uae-off-plan-opportunity"><label><span class="glab">Guide language</span><select><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="pt" lang="pt">Português</option><option value="it" lang="it">Italiano</option><option value="de" lang="de">Deutsch</option><option value="ro" lang="ro">Română</option><option value="ru" lang="ru">Русский</option><option value="ar" lang="ar">العربية</option><option value="hi" lang="hi">हिन्दी</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option></select></label><a class="btn main" href="guides/franck-kuete-uae-off-plan-opportunity-en.pdf" download hreflang="en">Download PDF</a></div><a class="gq" href="https://wa.me/971585776984?text=Hello%20Franck%2C%20I%20have%20a%20question%20about%20your%20guide%20%E2%80%9CThe%20UAE%20Off-Plan%20Opportunity%E2%80%9D.">Questions? Let’s talk on WhatsApp</a></div></article></div>
   </div>
 </section>
 
@@ -877,6 +811,65 @@ try { const c = localStorage.getItem('currency'); if (Object.hasOwn(FX.per, c)) 
 }
 </script>
 
+<section class="band sig-band" id="signature">
+  <div class="wrap">
+    <div class="eye">Signature homes</div>
+    <h2>The very top <em>of the market</em></h2>
+    <p class="lead">Ultra-prime villas and penthouses are among the rarest and most valuable homes in the UAE. Many of them change hands privately and never appear online — this is where my network makes the difference.</p>
+    <div class="sigs">
+      <figure class="sigp"><img src="img/four-seasons-saadiyat-dusk.jpg" alt="Beachfront villas and residences at dusk on Saadiyat Island" loading="lazy"><figcaption class="in"><h3>Ultra-prime villas</h3><p>Beachfront mansions on the fronds of Palm Jumeirah, private-island estates on Jumeirah Bay, Emirates Hills villas facing the golf course and beachfront villas on Saadiyat Island.</p><div class="tags">Palm Jumeirah · Jumeirah Bay · Emirates Hills · Saadiyat Island</div></figcaption></figure>
+      <figure class="sigp"><img src="img/baccarat-terrace.jpg" alt="Penthouse terrace with a lounge and a view of the Burj Khalifa" style="object-position:8% 50%" loading="lazy"><figcaption class="in"><h3>Trophy penthouses</h3><p>Full-floor and duplex penthouses crowning the most prestigious branded towers, with private pools, panoramic terraces and views across the sea and the skyline.</p><div class="tags">Palm Jumeirah · Downtown Dubai · Dubai Marina · Al Marjan Island</div></figcaption></figure>
+    </div>
+    <div class="signote"><p>Viewings by appointment only. Off-market homes are presented privately to qualified buyers.</p><a class="btn" href="#contact">Request a private presentation</a></div>
+  </div>
+</section>
+
+<section class="band dark" id="residences">
+  <div class="wrap">
+    <div class="ghead">
+      <div><div class="eye">Portfolio</div><h2>Featured residences</h2><p class="lead">A glimpse of the homes and projects I present to clients.</p></div>
+      <div class="arrows"><button class="arr" id="prev" aria-label="Previous">‹</button><button class="arr" id="next" aria-label="Next">›</button></div>
+    </div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Featured residences"></div>
+  <div class="wrap">
+    <p class="fine" style="margin-top:22px">Images are developer renderings of projects I advise on. Brand names belong to their owners. Availability on request.</p>
+    <details class="brands fold">
+      <summary><h3>Branded residences I present</h3></summary>
+      <ul id="brands"></ul>
+    </details>
+    <details class="brands devs fold">
+      <summary><h3>Developer partners</h3></summary>
+      <p class="devlead">I work with the UAE’s leading developers, so you have priority access to their best projects. My advice stays independent: I recommend the project that fits you, not the developer.</p>
+      <div class="devg">
+        <div><h4>Luxury developers</h4><ul id="devL"></ul></div>
+        <div><h4>Leading developers across the UAE</h4><ul id="devV"></ul></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="band sig-band" id="invest">
+  <div class="wrap">
+    <div class="eye">Investor tools</div><h2>Plan your investment</h2>
+    <p class="lead">Estimate the yield of a property in a few seconds, then download the free guide that fits your project.</p>
+    <div class="calc">
+      <div>
+        <h3>Yield calculator</h3>
+        <div class="flds"><label>Property price (AED)<input id="c-price" inputmode="decimal" autocomplete="off" value="5,000,000"></label><label>Yearly rent (AED)<input id="c-rent" inputmode="decimal" autocomplete="off" value="300,000"></label><label>Yearly charges (AED)<input id="c-cost" inputmode="decimal" autocomplete="off" value="50,000"></label><label>Registration fee (%)<input id="c-fee" inputmode="decimal" autocomplete="off" value="4"></label></div>
+        <p class="note">The figures shown are an example: replace them with yours. This is an estimate, not financial advice. It leaves out trustee and agency fees, mortgage costs and empty months. The registration fee is 4% in Dubai and differs in other emirates.</p>
+        <p class="note" data-fx></p>
+      </div>
+      <div class="out">
+        <dl class="res" aria-live="polite"><div class="big"><dt>Gross yield</dt><dd id="r-gross">6.0%</dd></div><div class="big"><dt>Net yield</dt><dd id="r-net">4.8%</dd></div><div><dt>Registration fee</dt><dd><bdi id="r-fee">AED 200,000</bdi></dd></div><div><dt>Price plus fee</dt><dd><bdi id="r-total">AED 5,200,000</bdi></dd></div></dl>
+        <div class="btns"><a class="btn main" id="c-send" href="https://wa.me/971585776984">Discuss these figures</a></div>
+      </div>
+    </div>
+    <h3 class="gh">Free guides</h3>
+    <div class="gds"><article class="gd"><img src="img/baccarat-pool.jpg" alt="" loading="lazy"><div class="in"><h3>How to buy an off-plan property in Dubai</h3><p>Step by step, from the first viewing to handover: costs, documents, payment protection and the Golden Visa. Free PDF, in 12 languages.</p><div class="dl" data-guide="buy-off-plan-dubai"><label><span class="glab">Guide language</span><select><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="pt" lang="pt">Português</option><option value="it" lang="it">Italiano</option><option value="de" lang="de">Deutsch</option><option value="ro" lang="ro">Română</option><option value="ru" lang="ru">Русский</option><option value="ar" lang="ar">العربية</option><option value="hi" lang="hi">हिन्दी</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option></select></label><a class="btn main" href="guides/franck-kuete-buy-off-plan-dubai-en.pdf" download hreflang="en">Download PDF</a></div><a class="gq" href="https://wa.me/971585776984?text=Hello%20Franck%2C%20I%20have%20a%20question%20about%20your%20guide%20%E2%80%9CHow%20to%20buy%20an%20off-plan%20property%20in%20Dubai%E2%80%9D.">Questions? Let’s talk on WhatsApp</a></div></article><article class="gd"><img src="img/four-seasons-saadiyat-dusk.jpg" alt="" loading="lazy"><div class="in"><h3>The UAE Off-Plan Opportunity</h3><p>Dubai, Abu Dhabi and Al Marjan Island: prices, prime locations, developers and returns. Free PDF, in 12 languages.</p><div class="dl" data-guide="uae-off-plan-opportunity"><label><span class="glab">Guide language</span><select><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="pt" lang="pt">Português</option><option value="it" lang="it">Italiano</option><option value="de" lang="de">Deutsch</option><option value="ro" lang="ro">Română</option><option value="ru" lang="ru">Русский</option><option value="ar" lang="ar">العربية</option><option value="hi" lang="hi">हिन्दी</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option></select></label><a class="btn main" href="guides/franck-kuete-uae-off-plan-opportunity-en.pdf" download hreflang="en">Download PDF</a></div><a class="gq" href="https://wa.me/971585776984?text=Hello%20Franck%2C%20I%20have%20a%20question%20about%20your%20guide%20%E2%80%9CThe%20UAE%20Off-Plan%20Opportunity%E2%80%9D.">Questions? Let’s talk on WhatsApp</a></div></article></div>
+  </div>
+</section>
+
 <section class="band" id="process">
   <div class="wrap">
     <div class="aphead"><div><div class="eye">Approach</div><h2>My approach</h2>
@@ -987,6 +980,14 @@ try { const c = localStorage.getItem('currency'); if (Object.hasOwn(FX.per, c)) 
   </div>
 </section>
 
+<section class="band dark" id="reviews">
+  <div class="wrap">
+    <div class="eye">Testimonials</div><h2>What clients say</h2>
+    <p class="lead">Google reviews from clients I advised during my years with leading Dubai agencies. Names are kept private.</p>
+    <div class="revs" id="revs"></div>
+  </div>
+</section>
+
 <section class="band sig-band" id="faq">
   <div class="wrap faq">
     <div class="eye">Questions</div><h2>Questions clients ask</h2>
@@ -1052,7 +1053,7 @@ try { const c = localStorage.getItem('currency'); if (Object.hasOwn(FX.per, c)) 
   <div class="wrap">
     <p>© <span id="yr">2026</span> AureliabyFK · Franck Kuete · Private Real Estate Advisor · Dubai, UAE<span> · RERA BRN 78215</span></p>
     <p><a href="mailto:franck@aureliabyfk.com">franck@aureliabyfk.com</a> · <a href="https://www.linkedin.com/in/franck-kuete-%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%A5%F3%A0%81%AE%F3%A0%81%A7%F3%A0%81%BF%F0%9F%87%AB%F0%9F%87%B7-9b1397217">LinkedIn</a> · <a href="https://www.instagram.com/franck_mapi/">Instagram</a> · aureliabyfk.com</p>
-    <details id="privacy"><summary>Privacy</summary><p>This website has no accounts, no advertising trackers and no contact database. The enquiry form and the calculator work in your browser: your answers reach me only if you send them on WhatsApp, where WhatsApp’s own privacy policy applies.</p><p>Your browser remembers the language you choose. Fonts are loaded from Google, which receives your IP address, and the company hosting this website may keep technical logs.</p><p>I use what you send me only to answer you and help with your project. To see, correct or delete it, write to franck@aureliabyfk.com.</p></details>
+    <details id="privacy"><summary>Privacy</summary><p>This website has no accounts, no advertising trackers and no contact database. The enquiry form and the calculator work in your browser: your answers reach me only if you send them on WhatsApp, where WhatsApp’s own privacy policy applies.</p><p>Your browser remembers the language you choose. Fonts are loaded from Google, which receives your IP address, and the company hosting this website may keep technical logs.</p><p>Your browser also remembers the currency you choose. If you choose euros, the daily exchange rate is loaded from jsDelivr, which receives your IP address.</p><p>I use what you send me only to answer you and help with your project. To see, correct or delete it, write to franck@aureliabyfk.com.</p></details>
   </div>
 </footer>
 <a class="fab" id="fab" href="https://wa.me/971585776984"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span class="vh">Chat on WhatsApp</span></a>
@@ -1262,6 +1263,10 @@ try { const c = localStorage.getItem('currency'); if (Object.hasOwn(FX.per, c)) 
   const HEAD = {"fr": ["Votre conseiller privé pour", "les plus belles résidences de Dubaï.", "Investisseurs de 23 pays", "Lire la suite"], "es": ["Tu asesor privado para", "las mejores viviendas de Dubái.", "Inversores de 23 países", "Leer más"], "pt": ["Seu consultor privado para", "os melhores imóveis de Dubai.", "Investidores de 23 países", "Ler mais"], "it": ["Il tuo consulente privato per", "le case più belle di Dubai.", "Investitori da 23 Paesi", "Leggi di più"], "de": ["Ihr privater Berater für", "Dubais schönste Immobilien.", "Investoren aus 23 Ländern", "Mehr lesen"], "ro": ["Consultantul dvs. privat pentru", "cele mai frumoase locuințe din Dubai.", "Investitori din 23 de țări", "Citiți mai mult"], "ru": ["Ваш личный консультант по", "лучшей недвижимости Дубая.", "Инвесторы из 23 стран", "Читать далее"], "ar": ["مستشارك الخاص في", "أرقى منازل دبي.", "مستثمرون من 23 دولة", "اقرأ المزيد"], "hi": ["दुबई के बेहतरीन घरों के लिए", "आपके निजी सलाहकार।", "23 देशों के निवेशक", "और पढ़ें"], "zh": ["您的私人顾问，", "甄选迪拜顶级住宅。", "投资者来自23个国家", "阅读更多"], "ja": ["ドバイ屈指の邸宅選びを支える", "あなた専属のアドバイザー。", "23か国の投資家", "続きを読む"]};
   SRC.push(...["Your private advisor for", "Dubai’s finest homes.", "Investors from 23 countries", "Read more"]);
   for (const l in HEAD) TR[l].push(...HEAD[l]);
+  // The market link and the note about currencies
+  const MORE2 = {"fr": ["Marché", "Votre navigateur retient aussi la devise choisie. Si vous choisissez l’euro, le taux de change du jour est chargé depuis jsDelivr, qui reçoit votre adresse IP."], "es": ["Mercado", "Su navegador también recuerda la moneda que elige. Si elige euros, el tipo de cambio del día se carga desde jsDelivr, que recibe su dirección IP."], "pt": ["Mercado", "O seu navegador também lembra a moeda escolhida. Se escolher euros, a taxa de câmbio do dia é carregada da jsDelivr, que recebe o seu endereço IP."], "it": ["Mercato", "Il browser ricorda anche la valuta scelta. Se sceglie l’euro, il tasso di cambio del giorno viene caricato da jsDelivr, che riceve il suo indirizzo IP."], "de": ["Markt", "Ihr Browser merkt sich auch die gewählte Währung. Wenn Sie Euro wählen, wird der Tageskurs von jsDelivr geladen, das dabei Ihre IP-Adresse erhält."], "ro": ["Piață", "Browserul reține și moneda aleasă. Dacă alegeți euro, cursul zilei este încărcat de la jsDelivr, care primește adresa dvs. IP."], "ru": ["Рынок", "Браузер также запоминает выбранную валюту. Если вы выберете евро, курс дня загружается с jsDelivr, который получает ваш IP-адрес."], "ar": ["السوق", "يتذكر متصفحك أيضًا العملة التي تختارها. إذا اخترت اليورو، يُحمَّل سعر الصرف اليومي من jsDelivr التي تتلقى عنوان IP الخاص بك."], "hi": ["बाज़ार", "आपका ब्राउज़र चुनी गई मुद्रा भी याद रखता है। यूरो चुनने पर दैनिक विनिमय दर jsDelivr से लोड होती है, जिसे आपका IP पता मिलता है।"], "zh": ["市场", "您的浏览器还会记住所选货币。如果选择欧元，每日汇率将从 jsDelivr 加载，该服务会收到您的 IP 地址。"], "ja": ["市場", "ブラウザは選択した通貨も記憶します。ユーロを選ぶと、当日の為替レートをjsDelivrから読み込み、その際にIPアドレスが送信されます。"]};
+  SRC.push("Market", "Your browser also remembers the currency you choose. If you choose euros, the daily exchange rate is loaded from jsDelivr, which receives your IP address.");
+  for (const l in MORE2) TR[l].push(...MORE2[l]);
   const nodes = [], attrs = [];
   const idx = new Map(SRC.map((t,i)=>[t,i]));
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
