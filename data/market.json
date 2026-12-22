@@ -3,111 +3,206 @@
  "months": [
   {
    "period": "2025-11",
-   "dubai": {"value": 64640000000, "count": 18997},
+   "dubai": {
+    "value": 64640000000,
+    "count": 18994,
+    "offplan": {"value": 41640000000, "count": 13366},
+    "secondary": {"value": 23000000000, "count": 5628}
+   },
    "abudhabi": {"value": 9480000000, "count": 2456}
   },
   {
    "period": "2025-12",
-   "dubai": {"value": 63360000000, "count": 18672},
+   "dubai": {
+    "value": 63350000000,
+    "count": 18666,
+    "offplan": {"value": 43980000000, "count": 13536},
+    "secondary": {"value": 19370000000, "count": 5130}
+   },
    "abudhabi": {"value": 10800000000, "count": 2743}
   },
   {
    "period": "2026-01",
-   "dubai": {"value": 71780000000, "count": 17295},
+   "dubai": {
+    "value": 71727358227,
+    "count": 17279,
+    "offplan": {"value": 51219771118, "count": 11922},
+    "secondary": {"value": 20507587109, "count": 5357}
+   },
    "abudhabi": {"value": 13370000000, "count": 2876}
   },
   {
    "period": "2026-02",
-   "dubai": {"value": 61340000000, "count": 17112},
+   "dubai": {
+    "value": 60801647305,
+    "count": 17040,
+    "offplan": {"value": 42235087075, "count": 11451},
+    "secondary": {"value": 18566560230, "count": 5589}
+   },
    "abudhabi": {"value": 22870000000, "count": 3244}
   },
   {
    "period": "2026-03",
-   "dubai": {"value": 43580000000, "count": 13539},
+   "dubai": {
+    "value": 43390059761,
+    "count": 13501,
+    "offplan": {"value": 31235679977, "count": 10312},
+    "secondary": {"value": 12154379784, "count": 3189}
+   },
    "abudhabi": {"value": 12630000000, "count": 2709}
   },
   {
    "period": "2026-04",
-   "dubai": {"value": 48480000000, "count": 14074},
+   "dubai": {
+    "value": 48242318887,
+    "count": 14045,
+    "offplan": {"value": 36022505317, "count": 10631},
+    "secondary": {"value": 12219813570, "count": 3414}
+   },
    "abudhabi": {"value": 15090000000, "count": 3509}
   },
   {
    "period": "2026-05",
-   "dubai": {"value": 29060000000, "count": 10298},
+   "dubai": {
+    "value": 28905483979,
+    "count": 10279,
+    "offplan": {"value": 18439611698, "count": 7593},
+    "secondary": {"value": 10465872281, "count": 2686}
+   },
    "abudhabi": {"value": 9470000000, "count": 2188}
   },
   {
    "period": "2026-06",
-   "dubai": {"value": 34100000000, "count": 14107},
+   "dubai": {
+    "value": 33208943026,
+    "count": 13933,
+    "offplan": {"value": 21622149340, "count": 10398},
+    "secondary": {"value": 11586793686, "count": 3535}
+   },
    "abudhabi": {"value": 12510000000, "count": 2317}
   },
   {
    "period": "2026-07",
-   "dubai": {"value": 35370000000, "count": 14243},
+   "dubai": {
+    "value": 34910586771,
+    "count": 14144,
+    "offplan": {"value": 20768213675, "count": 9814},
+    "secondary": {"value": 14142373096, "count": 4330}
+   },
    "abudhabi": {"value": 7710000000, "count": 1999}
   },
   {
    "period": "2026-08",
-   "dubai": {"value": 28860000000, "count": 12081},
+   "dubai": {
+    "value": 28609321008,
+    "count": 12018,
+    "offplan": {"value": 16255818009, "count": 8356},
+    "secondary": {"value": 12353502999, "count": 3662}
+   },
    "abudhabi": {"value": 12500000000, "count": 2351}
   },
   {
    "period": "2026-09",
-   "dubai": {"value": 29070000000, "count": 11232},
+   "dubai": {
+    "value": 29732290358,
+    "count": 11340,
+    "offplan": {"value": 15617905321, "count": 7283},
+    "secondary": {"value": 14114385037, "count": 4057}
+   },
    "abudhabi": {"value": 12370000000, "count": 2341}
   },
   {
    "period": "2026-10",
-   "dubai": {"value": 33250000000, "count": 11407},
+   "dubai": {
+    "value": 34748053256,
+    "count": 11898,
+    "offplan": {"value": 19165186779, "count": 7596},
+    "secondary": {"value": 15582866477, "count": 4302}
+   },
    "abudhabi": {"value": 14250000000, "count": 3029}
   },
   {
    "period": "2026-11",
-   "dubai": {"value": 32140000000, "count": 10631},
-   "abudhabi": {"value": 12270000000, "count": 2808}
+   "dubai": {
+    "value": 32140000000,
+    "count": 10631,
+    "offplan": {"value": 18000000000, "count": 6444},
+    "secondary": {"value": 14100000000, "count": 4187}
+   },
+   "abudhabi": {
+    "value": 12270000000,
+    "count": 2808,
+    "offplan": {"count": 2021},
+    "secondary": {"count": 787}
+   }
   }
  ],
  "quarters": [
   {
    "period": "2025-Q3",
-   "dubai": {"value": 170630000000, "count": 59340},
+   "dubai": {
+    "value": 170630000000,
+    "count": 59340,
+    "offplan": {"value": 113460000000, "count": 43605},
+    "secondary": {"value": 57170000000, "count": 15735}
+   },
    "abudhabi": {"value": 25080000000, "count": 7171}
   },
   {
    "period": "2025-Q4",
-   "dubai": {"value": 187190000000, "count": 57510},
+   "dubai": {
+    "value": 187190000000,
+    "count": 57510,
+    "offplan": {"value": 124260000000, "count": 40813},
+    "secondary": {"value": 62930000000, "count": 16697}
+   },
    "abudhabi": {"value": 34510000000, "count": 9128}
   },
   {
    "period": "2026-Q1",
-   "dubai": {"value": 175920000000, "count": 47820},
+   "dubai": {
+    "value": 175919065292,
+    "count": 47820,
+    "offplan": {"value": 124690538170, "count": 33685},
+    "secondary": {"value": 51228527122, "count": 14135}
+   },
    "abudhabi": {"value": 48870000000, "count": 8829}
   },
   {
    "period": "2026-Q2",
-   "dubai": {"value": 110360000000, "count": 38257},
+   "dubai": {
+    "value": 110356745892,
+    "count": 38257,
+    "offplan": {"value": 76084266355, "count": 28622},
+    "secondary": {"value": 34272479537, "count": 9635}
+   },
    "abudhabi": {"value": 37070000000, "count": 8014}
   },
   {
    "period": "2026-Q3",
-   "dubai": {"value": 92900000000, "count": 37429},
-   "abudhabi": {"value": 32580000000, "count": 6691}
+   "dubai": {
+    "value": 92900000000,
+    "count": 37429,
+    "offplan": {"value": 52600000000, "count": 25441},
+    "secondary": {"value": 40300000000, "count": 11988}
+   },
+   "abudhabi": {
+    "value": 32580000000,
+    "count": 6691,
+    "offplan": {"value": 24900000000, "count": 4429},
+    "secondary": {"value": 7700000000, "count": 2262}
+   }
   }
  ],
- "rak": {
-  "from": "2026-01",
-  "to": "2026-06",
-  "value": 1353000000,
-  "count": 1274
- },
+ "rak": {"from": "2026-01", "to": "2026-06", "value": 1353000000, "count": 1274},
  "sources": [
-  {
-   "name": "DXBinteract / Dubai Land Department, via Totality Real Estate",
-   "url": "https://totalityestates.com/dubai-property-market-report-november-2026/"
-  },
   {
    "name": "fäm Properties (DXBinteract)",
    "url": "https://famproperties.com/real-estate-reports"
+  },
+  {
+   "name": "DXBinteract / Dubai Land Department, via Totality Real Estate",
+   "url": "https://totalityestates.com/dubai-property-market-report-november-2026/"
   },
   {
    "name": "ADXinteract",
