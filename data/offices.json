@@ -7,9 +7,9 @@
   {
    "id": "bay",
    "name": "Business Bay",
-   "aed": 5380,
-   "size": 3210,
-   "sales": 76
+   "aed": 5400,
+   "size": 3220,
+   "sales": 71
   },
   {
    "id": "lagoons",
@@ -21,53 +21,53 @@
   {
    "id": "motor",
    "name": "Motor City",
-   "aed": 2370,
-   "size": 2710,
-   "sales": 58
+   "aed": 2380,
+   "size": 2820,
+   "sales": 57
   }
  ],
  "smaller": [
   {
    "id": "sufouh",
    "name": "Al Sufouh",
-   "aed": 4750,
+   "aed": 4800,
    "size": 470,
-   "sales": 56
+   "sales": 58
   },
   {
    "id": "bay",
    "name": "Business Bay",
-   "aed": 4090,
+   "aed": 4080,
    "size": 1150,
-   "sales": 140
+   "sales": 135
   },
   {
    "id": "health",
    "name": "Dubai Healthcare City",
-   "aed": 2620,
-   "size": 1400,
-   "sales": 23
+   "aed": 2580,
+   "size": 1430,
+   "sales": 12
   },
   {
    "id": "jaddaf",
    "name": "Al Jaddaf",
-   "aed": 2570,
+   "aed": 2560,
    "size": 760,
-   "sales": 45
+   "sales": 50
   },
   {
    "id": "arabia",
    "name": "City of Arabia",
-   "aed": 2070,
+   "aed": 2080,
    "size": 1440,
-   "sales": 93
+   "sales": 79
   },
   {
    "id": "jebel",
    "name": "Downtown Jebel Ali",
    "aed": 1990,
-   "size": 900,
-   "sales": 388
+   "size": 880,
+   "sales": 391
   }
  ]
 }
