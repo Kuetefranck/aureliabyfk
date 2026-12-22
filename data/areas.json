@@ -1,0 +1,24 @@
+{
+  "updated": "2026-11",
+  "sources": "DLD / DXB Interact, Engel & Völkers, Truhauz, ADX, Savills, Knight Frank, Bayut, Property Finder",
+  "dubai": {
+    "overall": 450,
+    "areas": [
+      {"id": "palm", "name": "Palm Jumeirah", "usd": [1035]},
+      {"id": "downtown", "name": "Downtown Dubai", "usd": [815]},
+      {"id": "hills", "name": "Dubai Hills Estate", "usd": [662]},
+      {"id": "marina", "name": "Dubai Marina & JBR", "usd": [614]},
+      {"id": "bay", "name": "Business Bay", "usd": [562]}
+    ]
+  },
+  "abudhabi": {
+    "overall": 490,
+    "areas": [
+      {"id": "saadiyat", "name": "Saadiyat Island", "usd": [1090]},
+      {"id": "maryah", "name": "Al Maryah Island", "usd": [680, 1225]},
+      {"id": "yas", "name": "Yas Island", "usd": [410, 680]},
+      {"id": "raha", "name": "Al Raha Beach", "usd": [410, 680]},
+      {"id": "reem", "name": "Al Reem Island", "usd": [415]}
+    ]
+  }
+}
