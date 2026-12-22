@@ -1,19 +1,121 @@
 {
-  "updated": "2026-12-22",
-  "emirates": [
-    {
-      "id": "dubai",
-      "month": {"from": "2026-11", "to": "2026-11", "value": 32140000000, "count": 10631, "source": {"name": "DXBinteract / Dubai Land Department, via Totality Real Estate", "url": "https://totalityestates.com/dubai-property-market-report-november-2026/"}},
-      "quarter": {"from": "2026-07", "to": "2026-09", "value": 92900000000, "count": 37429, "source": {"name": "fäm Properties, via IndexBox", "url": "https://www.indexbox.io/blog/dubai-real-estate-q3-2026-37429-sales-worth-aed929-billion/"}}
-    },
-    {
-      "id": "abudhabi",
-      "month": {"from": "2026-11", "to": "2026-11", "value": 12500000000, "count": 2827, "source": {"name": "Springfield Properties, via Arabian Business", "url": "https://www.arabianbusiness.com/real-estate/abu-dhabi-november-property-sales"}},
-      "quarter": {"from": "2026-07", "to": "2026-09", "value": 33200000000, "count": 6911, "derived": true, "source": {"name": "Abu Dhabi Real Estate Centre (ADREC)", "url": "https://www.mediaoffice.abudhabi/en/economy/abu-dhabi-real-estate-centre-records-761-year-on-year-increase-in-transaction-value-reaching-aed1712bn-during-first-9-months-of-2026/"}}
-    },
-    {
-      "id": "rak",
-      "latest": {"from": "2026-01", "to": "2026-06", "value": 1353000000, "count": 1274, "source": {"name": "Ras Al Khaimah Municipality, via Economy Middle East", "url": "https://economymiddleeast.com/news/ras-al-khaimah-real-estate-transactions-reach-787-million-in-h1-2026/"}}
-    }
-  ]
+ "updated": "2026-12-22",
+ "months": [
+  {
+   "period": "2025-11",
+   "dubai": {"value": 64640000000, "count": 18997},
+   "abudhabi": {"value": 9480000000, "count": 2456}
+  },
+  {
+   "period": "2025-12",
+   "dubai": {"value": 63360000000, "count": 18672},
+   "abudhabi": {"value": 10800000000, "count": 2743}
+  },
+  {
+   "period": "2026-01",
+   "dubai": {"value": 71780000000, "count": 17295},
+   "abudhabi": {"value": 13370000000, "count": 2876}
+  },
+  {
+   "period": "2026-02",
+   "dubai": {"value": 61340000000, "count": 17112},
+   "abudhabi": {"value": 22870000000, "count": 3244}
+  },
+  {
+   "period": "2026-03",
+   "dubai": {"value": 43580000000, "count": 13539},
+   "abudhabi": {"value": 12630000000, "count": 2709}
+  },
+  {
+   "period": "2026-04",
+   "dubai": {"value": 48480000000, "count": 14074},
+   "abudhabi": {"value": 15090000000, "count": 3509}
+  },
+  {
+   "period": "2026-05",
+   "dubai": {"value": 29060000000, "count": 10298},
+   "abudhabi": {"value": 9470000000, "count": 2188}
+  },
+  {
+   "period": "2026-06",
+   "dubai": {"value": 34100000000, "count": 14107},
+   "abudhabi": {"value": 12510000000, "count": 2317}
+  },
+  {
+   "period": "2026-07",
+   "dubai": {"value": 35370000000, "count": 14243},
+   "abudhabi": {"value": 7710000000, "count": 1999}
+  },
+  {
+   "period": "2026-08",
+   "dubai": {"value": 28860000000, "count": 12081},
+   "abudhabi": {"value": 12500000000, "count": 2351}
+  },
+  {
+   "period": "2026-09",
+   "dubai": {"value": 29070000000, "count": 11232},
+   "abudhabi": {"value": 12370000000, "count": 2341}
+  },
+  {
+   "period": "2026-10",
+   "dubai": {"value": 33250000000, "count": 11407},
+   "abudhabi": {"value": 14250000000, "count": 3029}
+  },
+  {
+   "period": "2026-11",
+   "dubai": {"value": 32140000000, "count": 10631},
+   "abudhabi": {"value": 12270000000, "count": 2808}
+  }
+ ],
+ "quarters": [
+  {
+   "period": "2025-Q3",
+   "dubai": {"value": 170630000000, "count": 59340},
+   "abudhabi": {"value": 25080000000, "count": 7171}
+  },
+  {
+   "period": "2025-Q4",
+   "dubai": {"value": 187190000000, "count": 57510},
+   "abudhabi": {"value": 34510000000, "count": 9128}
+  },
+  {
+   "period": "2026-Q1",
+   "dubai": {"value": 175920000000, "count": 47820},
+   "abudhabi": {"value": 48870000000, "count": 8829}
+  },
+  {
+   "period": "2026-Q2",
+   "dubai": {"value": 110360000000, "count": 38257},
+   "abudhabi": {"value": 37070000000, "count": 8014}
+  },
+  {
+   "period": "2026-Q3",
+   "dubai": {"value": 92900000000, "count": 37429},
+   "abudhabi": {"value": 32580000000, "count": 6691}
+  }
+ ],
+ "rak": {
+  "from": "2026-01",
+  "to": "2026-06",
+  "value": 1353000000,
+  "count": 1274
+ },
+ "sources": [
+  {
+   "name": "DXBinteract / Dubai Land Department, via Totality Real Estate",
+   "url": "https://totalityestates.com/dubai-property-market-report-november-2026/"
+  },
+  {
+   "name": "fäm Properties (DXBinteract)",
+   "url": "https://famproperties.com/real-estate-reports"
+  },
+  {
+   "name": "ADXinteract",
+   "url": "https://adxinteract.com/abu-dhabi-property-market/monthly-report"
+  },
+  {
+   "name": "Ras Al Khaimah Municipality, via Economy Middle East",
+   "url": "https://economymiddleeast.com/news/ras-al-khaimah-real-estate-transactions-reach-787-million-in-h1-2026/"
+  }
+ ]
 }

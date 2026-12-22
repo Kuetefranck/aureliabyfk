@@ -507,7 +507,15 @@ nav{order:1}.langsel{order:2;display:block}
 
 <!-- Market figures: the numbers live in data/market.json -->
 <style>
-.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.mkbar{display:flex;flex-wrap:wrap;align-items:end;gap:16px 20px;margin-top:34px}
+.mkbar label{display:grid;gap:6px;font-size:14px;color:#cfc8b8;flex:0 1 250px}
+.mkbar select{width:100%;min-height:50px;padding:0 14px;border:1px solid #C8A96A;border-radius:0;background:#12231e;color:var(--ivory);font:600 16px Manrope,sans-serif}
+.mkgo{display:flex;flex-wrap:wrap;gap:10px}
+.mkgo button{min-height:50px;padding:0 18px;border:1px solid #C8A96A55;background:none;color:var(--ivory);font:600 15px Manrope,sans-serif;cursor:pointer}
+.mkgo button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.mkbar :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:700px){.mkbar label{flex:1 1 100%}.mkgo button{padding:0 14px}}
+.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
 .mk article{border:1px solid #C8A96A55;padding:clamp(24px,3vw,40px)}
 .mk h3{font-size:30px;margin:0 0 20px}
 .mk .per{font-size:15px;color:#cfc8b8;margin:0}
@@ -525,7 +533,12 @@ nav{order:1}.langsel{order:2;display:block}
   <div class="wrap">
     <div class="eye" data-m="eye"></div><h2 data-m="title"></h2>
     <p class="lead" data-m="lead"></p>
-    <div class="mk"></div>
+    <div class="mkbar">
+      <label><span></span><select id="mk-month"></select></label>
+      <label><span></span><select id="mk-quarter"></select></label>
+      <div class="mkgo"><button type="button"></button><button type="button"></button><button type="button"></button></div>
+    </div>
+    <div class="mk" aria-live="polite"></div>
     <p class="mknote" data-m="note"></p>
     <p class="mknote" id="mksrc"></p>
   </div>
@@ -533,20 +546,21 @@ nav{order:1}.langsel{order:2;display:block}
 <script>
 {
   const T = {
-    en: ["Market figures", "Property sales in Dubai and Abu Dhabi", "The total value and number of property sales, updated every month and every quarter.", "Number of sales", "Sales only: mortgages and gifts are not included. Published figures can be revised later.", "Abu Dhabi’s quarter is calculated from the official half-year and nine-month totals.", "Sources", "Updated", "Dubai", "Abu Dhabi", "Ras Al Khaimah"],
-    fr: ["Chiffres du marché", "Ventes immobilières à Dubaï et Abu Dhabi", "La valeur totale et le nombre de ventes immobilières, mis à jour chaque mois et chaque trimestre.", "Nombre de ventes", "Ventes uniquement : hypothèques et donations non comprises. Les chiffres publiés peuvent être révisés.", "Le trimestre d’Abu Dhabi est calculé à partir des totaux officiels du semestre et des neuf premiers mois.", "Sources", "Mis à jour le", "Dubaï", "Abu Dhabi", "Ras Al Khaimah"],
-    es: ["Cifras del mercado", "Ventas inmobiliarias en Dubái y Abu Dabi", "El valor total y el número de ventas inmobiliarias, actualizados cada mes y cada trimestre.", "Número de ventas", "Solo ventas: no incluye hipotecas ni donaciones. Las cifras publicadas pueden revisarse.", "El trimestre de Abu Dabi se calcula a partir de los totales oficiales del semestre y de los nueve meses.", "Fuentes", "Actualizado:", "Dubái", "Abu Dabi", "Ras al Jaima"],
-    pt: ["Números do mercado", "Vendas de imóveis em Dubai e Abu Dhabi", "O valor total e o número de vendas de imóveis, atualizados todos os meses e trimestres.", "Número de vendas", "Somente vendas: hipotecas e doações não incluídas. Os números publicados podem ser revisados.", "O trimestre de Abu Dhabi é calculado a partir dos totais oficiais do semestre e dos nove meses.", "Fontes", "Atualizado em", "Dubai", "Abu Dhabi", "Ras Al Khaimah"],
-    it: ["Dati di mercato", "Vendite immobiliari a Dubai e Abu Dhabi", "Il valore totale e il numero di vendite immobiliari, aggiornati ogni mese e ogni trimestre.", "Numero di vendite", "Solo vendite: mutui e donazioni esclusi. I dati pubblicati possono essere rivisti.", "Il trimestre di Abu Dhabi è calcolato dai totali ufficiali del semestre e dei nove mesi.", "Fonti", "Aggiornato il", "Dubai", "Abu Dhabi", "Ras Al Khaimah"],
-    de: ["Marktzahlen", "Immobilienverkäufe in Dubai und Abu Dhabi", "Gesamtwert und Anzahl der Immobilienverkäufe, jeden Monat und jedes Quartal aktualisiert.", "Anzahl der Verkäufe", "Nur Verkäufe, ohne Hypotheken und Schenkungen. Veröffentlichte Zahlen können später korrigiert werden.", "Das Quartal für Abu Dhabi ist aus den offiziellen Halbjahres- und Neunmonatszahlen berechnet.", "Quellen", "Aktualisiert am", "Dubai", "Abu Dhabi", "Ras Al Khaimah"],
-    ro: ["Cifrele pieței", "Vânzări imobiliare în Dubai și Abu Dhabi", "Valoarea totală și numărul vânzărilor imobiliare, actualizate în fiecare lună și în fiecare trimestru.", "Număr de vânzări", "Doar vânzări: ipotecile și donațiile nu sunt incluse. Cifrele publicate pot fi revizuite.", "Trimestrul pentru Abu Dhabi este calculat din totalurile oficiale pe șase și pe nouă luni.", "Surse", "Actualizat la", "Dubai", "Abu Dhabi", "Ras Al Khaimah"],
-    ru: ["Цифры рынка", "Продажи недвижимости в Дубае и Абу-Даби", "Общая стоимость и количество продаж недвижимости. Обновляется каждый месяц и каждый квартал.", "Количество продаж", "Только продажи, без ипотеки и дарения. Опубликованные данные могут уточняться.", "Квартал по Абу-Даби рассчитан по официальным итогам полугодия и девяти месяцев.", "Источники", "Обновлено:", "Дубай", "Абу-Даби", "Рас-эль-Хайма"],
-    ar: ["أرقام السوق", "مبيعات العقارات في دبي وأبوظبي", "القيمة الإجمالية لمبيعات العقارات وعددها، مع تحديث كل شهر وكل ربع سنة.", "عدد المبيعات", "المبيعات فقط، ولا تشمل الرهون والهبات. قد تُراجَع الأرقام المنشورة لاحقًا.", "حُسب ربع السنة في أبوظبي من الإجماليات الرسمية لنصف السنة والأشهر التسعة.", "المصادر", "آخر تحديث:", "دبي", "أبوظبي", "رأس الخيمة"],
-    hi: ["बाज़ार के आँकड़े", "दुबई और अबू धाबी में संपत्ति की बिक्री", "संपत्ति की बिक्री का कुल मूल्य और संख्या, हर महीने और हर तिमाही अपडेट।", "बिक्री की संख्या", "केवल बिक्री: बंधक और उपहार शामिल नहीं हैं। प्रकाशित आँकड़े बाद में संशोधित हो सकते हैं।", "अबू धाबी की तिमाही की गणना आधिकारिक छमाही और नौ महीने के योग से की गई है।", "स्रोत", "अपडेट:", "दुबई", "अबू धाबी", "रास अल खैमाह"],
-    zh: ["市场数据", "迪拜与阿布扎比房产成交", "房产成交总额与成交量，每月及每季度更新。", "成交量", "仅统计买卖成交，不含抵押和赠与。已公布的数据日后可能修订。", "阿布扎比季度数据根据官方上半年及前九个月总额计算得出。", "数据来源", "更新日期：", "迪拜", "阿布扎比", "哈伊马角"],
-    ja: ["市場データ", "ドバイとアブダビの不動産売買", "不動産売買の総額と件数を、毎月・四半期ごとに更新しています。", "売買件数", "売買のみの集計で、抵当権設定と贈与は含みません。公表値は後日修正されることがあります。", "アブダビの四半期は、公式の上半期と9か月間の合計から算出しています。", "出典", "更新日：", "ドバイ", "アブダビ", "ラス・アル・ハイマ"]
+    en: ["Market figures", "Property sales in Dubai and Abu Dhabi", "The total value and number of property sales, updated every month and every quarter.", "Number of sales", "Sales only: mortgages and gifts are not included. Published figures can be revised later.", "", "Sources", "Updated", "Dubai", "Abu Dhabi", "Ras Al Khaimah", "Month", "Quarter", "Latest", "6 months ago", "1 year ago"],
+    fr: ["Chiffres du marché", "Ventes immobilières à Dubaï et Abu Dhabi", "La valeur totale et le nombre de ventes immobilières, mis à jour chaque mois et chaque trimestre.", "Nombre de ventes", "Ventes uniquement : hypothèques et donations non comprises. Les chiffres publiés peuvent être révisés.", "", "Sources", "Mis à jour le", "Dubaï", "Abu Dhabi", "Ras Al Khaimah", "Mois", "Trimestre", "Le plus récent", "Il y a 6 mois", "Il y a 1 an"],
+    es: ["Cifras del mercado", "Ventas inmobiliarias en Dubái y Abu Dabi", "El valor total y el número de ventas inmobiliarias, actualizados cada mes y cada trimestre.", "Número de ventas", "Solo ventas: no incluye hipotecas ni donaciones. Las cifras publicadas pueden revisarse.", "", "Fuentes", "Actualizado:", "Dubái", "Abu Dabi", "Ras al Jaima", "Mes", "Trimestre", "Más reciente", "Hace 6 meses", "Hace 1 año"],
+    pt: ["Números do mercado", "Vendas de imóveis em Dubai e Abu Dhabi", "O valor total e o número de vendas de imóveis, atualizados todos os meses e trimestres.", "Número de vendas", "Somente vendas: hipotecas e doações não incluídas. Os números publicados podem ser revisados.", "", "Fontes", "Atualizado em", "Dubai", "Abu Dhabi", "Ras Al Khaimah", "Mês", "Trimestre", "Mais recente", "Há 6 meses", "Há 1 ano"],
+    it: ["Dati di mercato", "Vendite immobiliari a Dubai e Abu Dhabi", "Il valore totale e il numero di vendite immobiliari, aggiornati ogni mese e ogni trimestre.", "Numero di vendite", "Solo vendite: mutui e donazioni esclusi. I dati pubblicati possono essere rivisti.", "", "Fonti", "Aggiornato il", "Dubai", "Abu Dhabi", "Ras Al Khaimah", "Mese", "Trimestre", "Più recente", "6 mesi fa", "1 anno fa"],
+    de: ["Marktzahlen", "Immobilienverkäufe in Dubai und Abu Dhabi", "Gesamtwert und Anzahl der Immobilienverkäufe, jeden Monat und jedes Quartal aktualisiert.", "Anzahl der Verkäufe", "Nur Verkäufe, ohne Hypotheken und Schenkungen. Veröffentlichte Zahlen können später korrigiert werden.", "", "Quellen", "Aktualisiert am", "Dubai", "Abu Dhabi", "Ras Al Khaimah", "Monat", "Quartal", "Aktuell", "Vor 6 Monaten", "Vor 1 Jahr"],
+    ro: ["Cifrele pieței", "Vânzări imobiliare în Dubai și Abu Dhabi", "Valoarea totală și numărul vânzărilor imobiliare, actualizate în fiecare lună și în fiecare trimestru.", "Număr de vânzări", "Doar vânzări: ipotecile și donațiile nu sunt incluse. Cifrele publicate pot fi revizuite.", "", "Surse", "Actualizat la", "Dubai", "Abu Dhabi", "Ras Al Khaimah", "Luna", "Trimestrul", "Cele mai recente", "Acum 6 luni", "Acum 1 an"],
+    ru: ["Цифры рынка", "Продажи недвижимости в Дубае и Абу-Даби", "Общая стоимость и количество продаж недвижимости. Обновляется каждый месяц и каждый квартал.", "Количество продаж", "Только продажи, без ипотеки и дарения. Опубликованные данные могут уточняться.", "", "Источники", "Обновлено:", "Дубай", "Абу-Даби", "Рас-эль-Хайма", "Месяц", "Квартал", "Последние данные", "6 месяцев назад", "1 год назад"],
+    ar: ["أرقام السوق", "مبيعات العقارات في دبي وأبوظبي", "القيمة الإجمالية لمبيعات العقارات وعددها، مع تحديث كل شهر وكل ربع سنة.", "عدد المبيعات", "المبيعات فقط، ولا تشمل الرهون والهبات. قد تُراجَع الأرقام المنشورة لاحقًا.", "", "المصادر", "آخر تحديث:", "دبي", "أبوظبي", "رأس الخيمة", "الشهر", "ربع السنة", "الأحدث", "قبل 6 أشهر", "قبل سنة"],
+    hi: ["बाज़ार के आँकड़े", "दुबई और अबू धाबी में संपत्ति की बिक्री", "संपत्ति की बिक्री का कुल मूल्य और संख्या, हर महीने और हर तिमाही अपडेट।", "बिक्री की संख्या", "केवल बिक्री: बंधक और उपहार शामिल नहीं हैं। प्रकाशित आँकड़े बाद में संशोधित हो सकते हैं।", "", "स्रोत", "अपडेट:", "दुबई", "अबू धाबी", "रास अल खैमाह", "महीना", "तिमाही", "नवीनतम", "6 महीने पहले", "1 साल पहले"],
+    zh: ["市场数据", "迪拜与阿布扎比房产成交", "房产成交总额与成交量，每月及每季度更新。", "成交量", "仅统计买卖成交，不含抵押和赠与。已公布的数据日后可能修订。", "", "数据来源", "更新日期：", "迪拜", "阿布扎比", "哈伊马角", "月份", "季度", "最新", "6个月前", "1年前"],
+    ja: ["市場データ", "ドバイとアブダビの不動産売買", "不動産売買の総額と件数を、毎月・四半期ごとに更新しています。", "売買件数", "売買のみの集計で、抵当権設定と贈与は含みません。公表値は後日修正されることがあります。", "", "出典", "更新日：", "ドバイ", "アブダビ", "ラス・アル・ハイマ", "月", "四半期", "最新", "6か月前", "1年前"]
   };
   const box = document.getElementById('market'), NAME = {dubai: 8, abudhabi: 9, rak: 10};
+  let pick;
   const draw = data => {
     const l = document.documentElement.lang in T ? document.documentElement.lang : 'en', t = T[l];
     const loc = {en: 'en-GB', pt: 'pt-BR', ar: 'ar-AE-u-nu-latn', hi: 'hi-u-nu-latn'}[l] || l;
@@ -557,29 +571,47 @@ nav{order:1}.langsel{order:2;display:block}
       return p.from === p.to ? f.format(day(p.from)) : f.formatRange(day(p.from), day(p.to));
     };
     const money = new Intl.NumberFormat(loc, {notation: 'compact', compactDisplay: 'long', maximumFractionDigits: 2});
-    const block = (p, cls) => {
-      const d = el('div', cls, '');
-      const v = el('p', 'val', ''); v.append(el('bdi', '', 'AED ' + money.format(p.value)));
-      d.append(el('p', 'per', period(p)), v, el('p', 'cnt', t[3] + (l === 'zh' || l === 'ja' ? '：' : l === 'fr' ? ' : ' : ': ') + p.count.toLocaleString(loc)));
+    const range = q => { const [y, n] = q.split('-Q'); return {from: `${y}-${n * 3 - 2}`, to: `${y}-${n * 3}`}; };
+    const sep = l === 'zh' || l === 'ja' ? '：' : l === 'fr' ? ' : ' : ': ';
+    const block = (when, p, cls) => {
+      const d = el('div', cls, ''), v = el('p', 'val', '');
+      v.append(el('bdi', '', 'AED ' + money.format(p.value)));
+      d.append(el('p', 'per', period(when)), v, el('p', 'cnt', t[3] + sep + p.count.toLocaleString(loc)));
       return d;
     };
-    ['eye', 'title', 'lead'].forEach((k, i) => { box.querySelector(`[data-m=${k}]`).textContent = t[i]; });
-    const all = data.emirates.flatMap(e => [e.month, e.quarter, e.latest].filter(Boolean));
-    box.querySelector('[data-m=note]').textContent = t[4] + (all.some(p => p.derived) ? ' ' + t[5] : '');
-    box.querySelector('.mk').replaceChildren(...data.emirates.map(e => {
-      const a = el('article', e.latest ? 'wide' : '', '');
-      a.append(el('h3', '', t[NAME[e.id]]));
-      if (e.month) a.append(block(e.month, ''));
-      if (e.quarter) a.append(block(e.quarter, 'qt'));
-      if (e.latest) a.append(block(e.latest, ''));
+    ['eye', 'title', 'lead', 'note'].forEach((k, i) => { box.querySelector(`[data-m=${k}]`).textContent = t[i > 2 ? 4 : i]; });
+    const M = data.months, Q = data.quarters, last = [M.length - 1, Q.length - 1];
+    pick ??= [...last];
+    const one = {month: p => ({from: p, to: p}), quarter: range};
+    const go = (m, q) => { pick = [m, q]; draw(data); };
+    // Two menus, plus shortcuts that move both of them back together
+    [['month', M, 11], ['quarter', Q, 12]].forEach(([k, rows, label], i) => {
+      const s = box.querySelector(`#mk-${k}`);
+      s.previousElementSibling.textContent = t[label];
+      s.replaceChildren(...rows.map((r, n) => new Option(period(one[k](r.period)), n)).reverse());
+      s.value = pick[i];
+      s.onchange = () => go(...(i ? [pick[0], +s.value] : [+s.value, pick[1]]));
+    });
+    box.querySelectorAll('.mkgo button').forEach((b, i) => {
+      const m = last[0] - [0, 6, 12][i], q = last[1] - [0, 2, 4][i];
+      b.textContent = t[13 + i];
+      b.hidden = m < 0 || q < 0;
+      b.setAttribute('aria-pressed', pick[0] === m && pick[1] === q);
+      b.onclick = () => go(m, q);
+    });
+    const [m, q] = [M[pick[0]], Q[pick[1]]];
+    const cards = ['dubai', 'abudhabi'].map(id => {
+      const a = el('article', '', '');
+      a.append(el('h3', '', t[NAME[id]]), block(one.month(m.period), m[id], ''), block(range(q.period), q[id], 'qt'));
       return a;
-    }));
-    const src = document.getElementById('mksrc'), seen = new Set();
-    src.replaceChildren(t[6] + ': ');
-    all.forEach(({source: s}) => {
-      if (seen.has(s.url)) return;
-      if (seen.size) src.append(' · ');
-      seen.add(s.url);
+    });
+    const rak = el('article', 'wide', '');
+    rak.append(el('h3', '', t[NAME.rak]), block(data.rak, data.rak, ''));
+    box.querySelector('.mk').replaceChildren(...cards, rak);
+    const src = document.getElementById('mksrc');
+    src.replaceChildren(t[6] + sep);
+    data.sources.forEach((s, i) => {
+      if (i) src.append(' · ');
       const a = el('a', '', s.name); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.lang = 'en'; a.dir = 'ltr';
       src.append(a);
     });
