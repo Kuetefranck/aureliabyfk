@@ -1,24 +1,52 @@
 {
   "updated": "2026-11",
-  "sources": "DLD / DXB Interact, Engel & Völkers, Truhauz, ADX, Savills, Knight Frank, Bayut, Property Finder",
-  "dubai": {
-    "overall": 450,
-    "areas": [
-      {"id": "palm", "name": "Palm Jumeirah", "usd": [1035]},
-      {"id": "downtown", "name": "Downtown Dubai", "usd": [815]},
-      {"id": "hills", "name": "Dubai Hills Estate", "usd": [662]},
-      {"id": "marina", "name": "Dubai Marina & JBR", "usd": [614]},
-      {"id": "bay", "name": "Business Bay", "usd": [562]}
-    ]
+  "apartments": {
+    "sources": "DLD / DXB Interact, Engel & Völkers, Truhauz, Seafront, IST Real Estate, ADX, Savills, Knight Frank, Bayut, Property Finder",
+    "dubai": {
+      "overall": 450,
+      "areas": [
+        {"id": "palm", "name": "Palm Jumeirah", "usd": [1035]},
+        {"id": "downtown", "name": "Downtown Dubai", "usd": [815]},
+        {"id": "lamer", "name": "La Mer, Jumeirah", "usd": [790]},
+        {"id": "hills", "name": "Dubai Hills Estate", "usd": [662]},
+        {"id": "marina", "name": "Dubai Marina & JBR", "usd": [614]},
+        {"id": "creek", "name": "Dubai Creek Harbour", "usd": [515, 625]},
+        {"id": "bay", "name": "Business Bay", "usd": [562]}
+      ]
+    },
+    "abudhabi": {
+      "overall": 490,
+      "areas": [
+        {"id": "saadiyat", "name": "Saadiyat Island", "usd": [1090]},
+        {"id": "maryah", "name": "Al Maryah Island", "usd": [680, 1225], "comparable": true},
+        {"id": "yas", "name": "Yas Island", "usd": [410, 680], "comparable": true},
+        {"id": "raha", "name": "Al Raha Beach", "usd": [410, 680], "comparable": true},
+        {"id": "reem", "name": "Al Reem Island", "usd": [415]}
+      ]
+    }
   },
-  "abudhabi": {
-    "overall": 490,
-    "areas": [
-      {"id": "saadiyat", "name": "Saadiyat Island", "usd": [1090]},
-      {"id": "maryah", "name": "Al Maryah Island", "usd": [680, 1225]},
-      {"id": "yas", "name": "Yas Island", "usd": [410, 680]},
-      {"id": "raha", "name": "Al Raha Beach", "usd": [410, 680]},
-      {"id": "reem", "name": "Al Reem Island", "usd": [415]}
-    ]
+  "villas": {
+    "sources": "DXB Interact, Engel & Völkers, fäm Properties, Metropolitan, Truhauz, Driven, Cavendish Maxwell, Knight Frank, Bayut",
+    "dubai": {
+      "areas": [
+        {"id": "ehills", "name": "Emirates Hills", "usd": [3950], "tier": 0},
+        {"id": "palmv", "name": "Palm Jumeirah", "usd": [2040], "tier": 0},
+        {"id": "hills", "name": "Dubai Hills Estate", "usd": [790, 860], "tier": 1},
+        {"id": "ranches", "name": "Arabian Ranches", "usd": [560, 655], "tier": 2},
+        {"id": "tilal", "name": "Tilal Al Ghaf", "usd": [545, 565], "tier": 2},
+        {"id": "dhills", "name": "DAMAC Hills", "usd": [475, 530], "tier": 2},
+        {"id": "mudon", "name": "Mudon & The Valley", "usd": [410, 465], "tier": 3},
+        {"id": "lagoons", "name": "DAMAC Lagoons & DAMAC Hills 2", "usd": [245, 325], "tier": 3}
+      ]
+    },
+    "abudhabi": {
+      "areas": [
+        {"id": "saadiyat", "name": "Saadiyat Island", "usd": [670], "tier": 0},
+        {"id": "yas", "name": "Yas Island", "usd": [445], "tier": 1, "asking": true},
+        {"id": "raha", "name": "Al Raha Beach", "usd": [386], "tier": 2, "asking": true},
+        {"id": "reef", "name": "Al Reef", "usd": [291], "tier": 3, "asking": true},
+        {"id": "gardens", "name": "Al Raha Gardens", "usd": [268], "tier": 3, "asking": true}
+      ]
+    }
   }
 }
