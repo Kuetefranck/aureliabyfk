@@ -1,0 +1,19 @@
+{
+  "updated": "2026-12-22",
+  "emirates": [
+    {
+      "id": "dubai",
+      "month": {"from": "2026-11", "to": "2026-11", "value": 32140000000, "count": 10631, "source": {"name": "DXBinteract / Dubai Land Department, via Totality Real Estate", "url": "https://totalityestates.com/dubai-property-market-report-november-2026/"}},
+      "quarter": {"from": "2026-07", "to": "2026-09", "value": 92900000000, "count": 37429, "source": {"name": "fäm Properties, via IndexBox", "url": "https://www.indexbox.io/blog/dubai-real-estate-q3-2026-37429-sales-worth-aed929-billion/"}}
+    },
+    {
+      "id": "abudhabi",
+      "month": {"from": "2026-11", "to": "2026-11", "value": 12500000000, "count": 2827, "source": {"name": "Springfield Properties, via Arabian Business", "url": "https://www.arabianbusiness.com/real-estate/abu-dhabi-november-property-sales"}},
+      "quarter": {"from": "2026-07", "to": "2026-09", "value": 33200000000, "count": 6911, "derived": true, "source": {"name": "Abu Dhabi Real Estate Centre (ADREC)", "url": "https://www.mediaoffice.abudhabi/en/economy/abu-dhabi-real-estate-centre-records-761-year-on-year-increase-in-transaction-value-reaching-aed1712bn-during-first-9-months-of-2026/"}}
+    },
+    {
+      "id": "rak",
+      "latest": {"from": "2026-01", "to": "2026-06", "value": 1353000000, "count": 1274, "source": {"name": "Ras Al Khaimah Municipality, via Economy Middle East", "url": "https://economymiddleeast.com/news/ras-al-khaimah-real-estate-transactions-reach-787-million-in-h1-2026/"}}
+    }
+  ]
+}
