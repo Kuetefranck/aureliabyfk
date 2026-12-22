@@ -1,0 +1,73 @@
+{
+ "_about": "Off-plan offices sold by developers in Dubai. aed = total value / total floor area, in AED per sq ft; size = median, in sq ft. Only buildings confirmed as offices.",
+ "updated": "2026-12-22",
+ "from": "2026-08-10",
+ "sources": "Dubai Land Department sales, via fäm Properties (DXBinteract)",
+ "gradeA": [
+  {
+   "id": "bay",
+   "name": "Business Bay",
+   "aed": 5380,
+   "size": 3210,
+   "sales": 76
+  },
+  {
+   "id": "lagoons",
+   "name": "DAMAC Lagoons",
+   "aed": 2940,
+   "size": 2500,
+   "sales": 25
+  },
+  {
+   "id": "motor",
+   "name": "Motor City",
+   "aed": 2370,
+   "size": 2710,
+   "sales": 58
+  }
+ ],
+ "smaller": [
+  {
+   "id": "sufouh",
+   "name": "Al Sufouh",
+   "aed": 4750,
+   "size": 470,
+   "sales": 56
+  },
+  {
+   "id": "bay",
+   "name": "Business Bay",
+   "aed": 4090,
+   "size": 1150,
+   "sales": 140
+  },
+  {
+   "id": "health",
+   "name": "Dubai Healthcare City",
+   "aed": 2620,
+   "size": 1400,
+   "sales": 23
+  },
+  {
+   "id": "jaddaf",
+   "name": "Al Jaddaf",
+   "aed": 2570,
+   "size": 760,
+   "sales": 45
+  },
+  {
+   "id": "arabia",
+   "name": "City of Arabia",
+   "aed": 2070,
+   "size": 1440,
+   "sales": 93
+  },
+  {
+   "id": "jebel",
+   "name": "Downtown Jebel Ali",
+   "aed": 1990,
+   "size": 900,
+   "sales": 388
+  }
+ ]
+}
