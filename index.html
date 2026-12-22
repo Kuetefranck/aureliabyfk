@@ -1246,7 +1246,7 @@ try { const c = localStorage.getItem('currency'); if (Object.hasOwn(FX.per, c)) 
 <script>
 {
   // Language menus with flags. Each one drives the plain menu behind it, so everything that listens to that menu still works.
-  const FLAG = {en: 'gb', fr: 'fr', es: 'es', pt: 'br', it: 'it', de: 'de', ro: 'ro', ru: 'ru', ar: 'ae', hi: 'in', zh: 'cn', ja: 'jp'};
+  const FLAG = {en: 'gb', fr: 'fr', es: 'es', pt: 'pt', it: 'it', de: 'de', ro: 'ro', ru: 'ru', ar: 'ae', hi: 'in', zh: 'cn', ja: 'jp'};
   const make = (tag, props) => Object.assign(document.createElement(tag), props);
   const flag = l => make('img', {src: `img/flags/${FLAG[l]}.svg`, alt: '', width: 20, height: 20});
   [document.getElementById('lang'), ...document.querySelectorAll('.dl[data-guide] select')].forEach((s, n) => {
