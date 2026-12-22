@@ -326,16 +326,17 @@ footer details p{color:#a9a393;max-width:80ch;margin-bottom:10px}
 
 /* languages */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-nav{order:1}.langsel{order:2;display:block}
+nav{order:1}.sels{order:2;display:flex;gap:6px;margin-inline-start:auto}.langsel{display:block}
 .langsel select{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23C8A96A'/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--ivory);border:1px solid #C8A96A88;border-radius:0;font:700 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:0 28px 0 12px;min-height:40px;width:auto;cursor:pointer}
 .langsel select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .langsel option{background:#0D1B17;color:#F6F1E7}
-@media(max-width:700px){.langsel{order:0;margin-left:auto}nav{order:1}}
+[data-fx]:empty{display:none}
+@media(max-width:700px){.sels{order:0}nav{order:1}}
 [dir=rtl] *{letter-spacing:0!important}
 [dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .quote,[dir=rtl] summary,[dir=rtl] .card .tel,[dir=rtl] .brands li{font-family:Amiri,"Cormorant Garamond",serif}
 [dir=rtl] h1 em,[dir=rtl] h2 em{font-style:normal}
 [dir=rtl] .hero::after{background:linear-gradient(270deg,#0D1B17f0 0%,#0D1B17b3 40%,#0D1B1733 75%,#0D1B1700),linear-gradient(0deg,#0D1B17cc,#0D1B1700 45%)}
-@media(max-width:700px){[dir=rtl] .hero::after{background:linear-gradient(0deg,#0D1B17f5 0%,#0D1B17d9 55%,#0D1B1799 100%)}[dir=rtl] .langsel{margin-left:0;margin-right:auto}}
+@media(max-width:700px){[dir=rtl] .hero::after{background:linear-gradient(0deg,#0D1B17f5 0%,#0D1B17d9 55%,#0D1B1799 100%)}}
 @media(max-width:700px){.hero .sky{height:60vh;bottom:auto;object-position:57% 50%}.hero::after,[dir=rtl] .hero::after{background:linear-gradient(180deg,#0D1B1759 0,#0D1B1700 110px,#0D1B1700 38vh,#0D1B17 60vh)}.hero{background:#0D1B17}.hero .wrap{padding-top:46vh}}
 [dir=rtl] .quote{border-left:0;padding-left:0;border-right:2px solid var(--gold);padding-right:24px}
 [dir=rtl] .fol li{padding-left:0;padding-right:28px}[dir=rtl] .fol li::before{left:auto;right:0}
@@ -345,6 +346,7 @@ nav{order:1}.langsel{order:2;display:block}
 [dir=rtl] .brands li{padding-right:0;margin-right:0;border-right:0;padding-left:22px;margin-left:22px;border-left:1px solid #C8A96A55}[dir=rtl] .brands li:last-child{border:0}
 [dir=rtl] .step{border-right:0;border-left:1px solid var(--line);padding-left:22px;padding-right:22px}[dir=rtl] .step:first-child{padding-right:0}[dir=rtl] .step:last-child{border-left:0}
 [dir=rtl] .langsel select{background-position:left 10px center;padding:0 12px 0 28px}
+@media(max-width:480px){header .wrap{column-gap:8px}.logo{font-size:19px;gap:8px}.langsel select{padding:0 20px 0 8px;background-position:right 6px center;letter-spacing:.04em}[dir=rtl] .langsel select{padding:0 8px 0 20px;background-position:left 6px center}#lang{width:98px;text-overflow:ellipsis}}
 @media(max-width:700px){[dir=rtl] .step{border-left:0;padding-right:0}}
 :lang(zh) h1 em,:lang(zh) h2 em,:lang(ja) h1 em,:lang(ja) h2 em,:lang(hi) h1 em,:lang(hi) h2 em{font-style:normal}
 :lang(hi) .eye,:lang(hi) nav a,:lang(hi) .btn,:lang(hi) .sigp .tags{letter-spacing:0}
@@ -380,7 +382,8 @@ nav{order:1}.langsel{order:2;display:block}
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="AureliabyFK, home"><span class="mono">FK</span><span>Aurelia<i>by</i>FK</span></a>
-    <label class="langsel"><span class="vh">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="it">Italiano</option><option value="de">Deutsch</option><option value="ro">Română</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="ja">日本語</option></select></label>
+    <div class="sels"><label class="langsel"><span class="vh">Currency</span><select id="cur" aria-label="Currency"><option>AED</option><option>USD</option><option>EUR</option></select></label>
+    <label class="langsel"><span class="vh">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="it">Italiano</option><option value="de">Deutsch</option><option value="ro">Română</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="ja">日本語</option></select></label></div>
     <nav aria-label="Main">
       <a href="#services">Services</a>
       <a href="#residences">Residences</a>
@@ -497,6 +500,7 @@ nav{order:1}.langsel{order:2;display:block}
         <h3>Yield calculator</h3>
         <div class="flds"><label>Property price (AED)<input id="c-price" inputmode="decimal" autocomplete="off" value="5,000,000"></label><label>Yearly rent (AED)<input id="c-rent" inputmode="decimal" autocomplete="off" value="300,000"></label><label>Yearly charges (AED)<input id="c-cost" inputmode="decimal" autocomplete="off" value="50,000"></label><label>Registration fee (%)<input id="c-fee" inputmode="decimal" autocomplete="off" value="4"></label></div>
         <p class="note">The figures shown are an example: replace them with yours. This is an estimate, not financial advice. It leaves out trustee and agency fees, mortgage costs and empty months. The registration fee is 4% in Dubai and differs in other emirates.</p>
+        <p class="note" data-fx></p>
       </div>
       <div class="out">
         <dl class="res" aria-live="polite"><div class="big"><dt>Gross yield</dt><dd id="r-gross">6.0%</dd></div><div class="big"><dt>Net yield</dt><dd id="r-net">4.8%</dd></div><div><dt>Registration fee</dt><dd><bdi id="r-fee">AED 200,000</bdi></dd></div><div><dt>Price plus fee</dt><dd><bdi id="r-total">AED 5,200,000</bdi></dd></div></dl>
@@ -547,9 +551,16 @@ nav{order:1}.langsel{order:2;display:block}
     </div>
     <div class="mk" aria-live="polite"></div>
     <p class="mknote" data-m="note"></p>
+    <p class="mknote" data-fx></p>
     <p class="mknote" id="mksrc"></p>
   </div>
 </section>
+<script>
+// Currency chosen by the visitor. Prices are kept in AED and converted for display.
+// The dollar is pegged to the dirham. The euro rate below is used until today's rate has loaded, or if it cannot load.
+const FX = {code: 'AED', per: {AED: 1, USD: 1 / 3.6725, EUR: .25482462}, date: '2026-12-22', get rate() { return this.per[this.code]; }};
+try { const c = localStorage.getItem('currency'); if (Object.hasOwn(FX.per, c)) FX.code = c; } catch (e) {}
+</script>
 <script>
 {
   const T = {
@@ -605,8 +616,9 @@ nav{order:1}.langsel{order:2;display:block}
     const sep = l === 'zh' || l === 'ja' ? '：' : l === 'fr' ? ' : ' : ': ';
     // A figure that can count up: at(k) writes it at k (0 to 1) of its way from zero to the exact number
     const count = (node, before, n) => { node.at = k => { node.textContent = before + Math.round(n * k).toLocaleString(loc); }; node.at(1); return node; };
-    const amount = n => {
-      const node = el('bdi', '', ''), end = 'AED ' + money.format(n), parts = money.formatToParts(n), isNum = x => /integer|group|decimal|fraction/.test(x.type);
+    const amount = aed => {
+      const n = aed * FX.rate;
+      const node = el('bdi', '', ''), end = FX.code + ' ' + money.format(n), parts = money.formatToParts(n), isNum = x => /integer|group|decimal|fraction/.test(x.type);
       const shown = parts.filter(isNum).map(x => x.value).join(''), dec = (parts.find(x => x.type === 'fraction')?.value || '').length;
       const f = new Intl.NumberFormat(loc, {minimumFractionDigits: dec, maximumFractionDigits: dec, numberingSystem: money.resolvedOptions().numberingSystem});
       const unit = [6, 7, 8, 9, 10, 11, 12].map(e => n / 10 ** e).find(x => f.format(x) === shown);
@@ -673,6 +685,7 @@ nav{order:1}.langsel{order:2;display:block}
   };
   fetch('data/market.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(data => {
     draw(data);
+    addEventListener('currency', () => draw(data));
     new MutationObserver(() => draw(data)).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
   }).catch(() => {});
 }
@@ -977,7 +990,7 @@ nav{order:1}.langsel{order:2;display:block}
   }
 
   const link = () => {
-    const t = `Hello Franck, my name is ${$('nm').value.trim()}.\nInterest: ${$('int').value}\nBudget: ${$('bud').value}\nTimeline: ${$('tl').value}` + ($('msg').value.trim() ? `\n\n${$('msg').value.trim()}` : '');
+    const t = `Hello Franck, my name is ${$('nm').value.trim()}.\nInterest: ${$('int').value}\nBudget: ${$('bud').value}${$('bud').selectedOptions[0].dataset.aed || ''}\nTimeline: ${$('tl').value}` + ($('msg').value.trim() ? `\n\n${$('msg').value.trim()}` : '');
     return 'https://wa.me/971585776984?text=' + encodeURIComponent(t);
   };
   // Clips play silently while visible; a visitor's pause is respected
@@ -1003,19 +1016,35 @@ nav{order:1}.langsel{order:2;display:block}
     const v = $(id).value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.');
     return parseFloat(id === 'c-fee' ? v.replace(',', '.').replace(/[^\d.]/g, '') : v.replace(/\D/g, '')) || 0;
   };
-  const aed = n => 'AED ' + Math.round(n).toLocaleString('en-US'), pct = n => n.toFixed(1) + '%';
+  const base = {}, PRICES = ['c-price','c-rent','c-cost'];
+  const cash = n => FX.code + ' ' + Math.round(n).toLocaleString('en-US'), pct = n => n.toFixed(1) + '%';
   const calc = () => {
     const price = num('c-price'), rent = num('c-rent'), cost = num('c-cost'), fee = price * num('c-fee') / 100, total = price + fee;
     const gross = price ? pct(rent / price * 100) : '–', net = price ? pct((rent - cost) / total * 100) : '–';
     $('r-gross').textContent = gross; $('r-net').textContent = net;
-    $('r-fee').textContent = aed(fee); $('r-total').textContent = aed(total);
-    $('c-send').href = 'https://wa.me/971585776984?text=' + encodeURIComponent(`Hello Franck, I would like to discuss this investment.\nPrice: ${aed(price)}\nYearly rent: ${aed(rent)}\nYearly charges: ${aed(cost)}\nGross yield: ${gross}\nNet yield: ${net}`);
+    $('r-fee').textContent = cash(fee); $('r-total').textContent = cash(total);
+    const both = id => cash(num(id)) + (FX.code === 'AED' ? '' : ` (AED ${Math.round(base[id]).toLocaleString('en-US')})`);
+    $('c-send').href = 'https://wa.me/971585776984?text=' + encodeURIComponent(`Hello Franck, I would like to discuss this investment.\nPrice: ${both('c-price')}\nYearly rent: ${both('c-rent')}\nYearly charges: ${both('c-cost')}\nGross yield: ${gross}\nNet yield: ${net}`);
   };
-  ['c-price','c-rent','c-cost','c-fee'].forEach(id => {
-    $(id).addEventListener('input', calc);
-    if (id !== 'c-fee') $(id).addEventListener('change', () => { $(id).value = num(id).toLocaleString('en-US'); });
-  });
-  calc();
+  $('c-fee').addEventListener('input', calc);
+  PRICES.forEach(id => $(id).addEventListener('change', () => { $(id).value = num(id).toLocaleString('en-US'); }));
+  // Amounts typed by the visitor are remembered in AED, so switching back and forth never changes them
+  const typed = {};
+  let shown = 'AED';
+  const keep = id => { base[id] = num(id) / FX.rate; typed[id] = true; };
+  PRICES.forEach(id => { base[id] = num(id); $(id).addEventListener('input', () => { keep(id); calc(); }); });
+  const convert = () => {
+    PRICES.forEach(id => {
+      // A newer euro rate leaves an amount the visitor typed in euros alone
+      if (shown === FX.code && typed[id]) return keep(id);
+      typed[id] = false;
+      $(id).value = Math.round(base[id] * FX.rate).toLocaleString('en-US');
+    });
+    shown = FX.code;
+    calc();
+  };
+  addEventListener('currency', convert);
+  convert();
   // The floating button steps aside when the contact section is on screen
   if ('IntersectionObserver' in window) {
     const fabIO = new IntersectionObserver(es => es.forEach(e => $('fab').classList.toggle('off', e.isIntersecting || e.boundingClientRect.top < 0)), {rootMargin: '0px 0px -25% 0px'});
@@ -1137,6 +1166,66 @@ nav{order:1}.langsel{order:2;display:block}
   });
   new MutationObserver(sync).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
   sync();
+}
+</script>
+<script>
+{
+  // Currency menu: labels, budget ranges and the note about the rate. The market figures and the calculator listen for "currency".
+  const T = {en:["Currency","Converted from AED for guidance only"],fr:["Devise","Converti depuis l’AED, à titre indicatif"],es:["Moneda","Convertido desde AED, a título orientativo"],pt:["Moeda","Convertido de AED, apenas como referência"],it:["Valuta","Convertito da AED, a titolo indicativo"],de:["Währung","Aus AED umgerechnet, nur zur Orientierung"],ro:["Monedă","Convertit din AED, cu titlu orientativ"],ru:["Валюта","Пересчитано из AED, для ориентира"],ar:["العملة","محوّل من الدرهم الإماراتي، للاسترشاد فقط"],hi:["मुद्रा","AED से परिवर्तित, केवल अनुमान के लिए"],zh:["货币","由迪拉姆换算，仅供参考"],ja:["通貨","AEDからの換算額（目安）"]};
+  const M = 1e6, RANGES = [null, [5, 10], [10, 25], [25, 50], [50, 100], [100]];
+  const cur = document.getElementById('cur');
+  const labels = ['c-price', 'c-rent', 'c-cost'].map(id => document.getElementById(id).previousSibling);
+  const budgets = [...document.getElementById('bud').options].map(o => o.firstChild);
+  // The translation script rewrites these text nodes in AED; "ours" tells its text from a converted one
+  const ours = new Map(), aed = new Map();
+  const put = (node, make) => {
+    if (node.nodeValue !== ours.get(node)) aed.set(node, node.nodeValue);
+    const t = FX.code === 'AED' ? aed.get(node) : make(aed.get(node));
+    ours.set(node, t); node.nodeValue = t;
+  };
+  const show = () => {
+    const l = document.documentElement.lang in T ? document.documentElement.lang : 'en', t = T[l];
+    const loc = {en: 'en-GB', pt: 'pt-BR', ar: 'ar-AE-u-nu-latn', hi: 'hi-u-nu-latn'}[l] || l, off = FX.code === 'AED';
+    const f = new Intl.NumberFormat(loc, {notation: 'compact', compactDisplay: 'long', maximumSignificantDigits: 2});
+    cur.value = FX.code;
+    cur.setAttribute('aria-label', t[0]);
+    labels.forEach(n => put(n, s => s.replace(/([(（]).*([)）])/, `$1${FX.code}$2`)));
+    budgets.forEach((n, i) => {
+      if (!RANGES[i]) return;
+      const [lo, hi] = RANGES[i].map(x => x * M * FX.rate);
+      put(n, () => `${FX.code} ${hi ? f.formatRange(lo, hi) : f.format(lo) + ' +'}`);
+      n.parentElement.dataset.aed = off ? '' : ` (${aed.get(n).trim()})`;
+    });
+    const rate = new Intl.NumberFormat(loc, {minimumFractionDigits: 2, maximumFractionDigits: 4}).format(1 / FX.rate);
+    const day = new Intl.DateTimeFormat(loc, {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(FX.date));
+    document.querySelectorAll('[data-fx]').forEach(p => {
+      p.replaceChildren();
+      if (off) return;
+      const b = document.createElement('bdi');
+      b.textContent = `1 ${FX.code} = ${rate} AED`;
+      p.append(t[1] + ' · ', b, FX.code === 'EUR' ? ` · ${day}` : '');
+    });
+  };
+  const change = () => { show(); dispatchEvent(new Event('currency')); };
+  let asked = false;
+  const today = () => {
+    if (asked || FX.code !== 'EUR') return;
+    asked = true;
+    fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/aed.min.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
+      const e = d.aed.eur;
+      // Ignore anything that is not a believable euro rate
+      if (!(e > .15 && e < .4) || !/^\d{4}-\d\d-\d\d$/.test(d.date)) return;
+      FX.per.EUR = e; FX.date = d.date;
+      if (FX.code === 'EUR') change();
+    }).catch(() => {});
+  };
+  cur.addEventListener('change', () => {
+    FX.code = cur.value;
+    try { localStorage.setItem('currency', FX.code); } catch (e) {}
+    change(); today();
+  });
+  new MutationObserver(show).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+  show(); today();
 }
 </script>
 </body>
