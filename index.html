@@ -426,7 +426,7 @@ nav{order:1}.sels{order:2;display:flex;gap:6px;margin-inline-start:auto}.langsel
       <a href="#services">Services</a>
       <a href="#market">Market</a>
       <a href="#signature">Signature homes</a>
-      <a href="#residences">Residences</a>
+      <a href="#projects">Residences</a>
       <a href="#family-office">Family office</a>
       <a href="#reviews">Reviews</a>
       <a class="cta" href="#contact">Private enquiry</a>
@@ -468,6 +468,42 @@ nav{order:1}.sels{order:2;display:flex;gap:6px;margin-inline-start:auto}.langsel
     </div>
   </div>
 </section>
+
+<!-- Project pages: built by tools/projects.py, one folder each in projects/ -->
+<style>
+.pjs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:40px}
+.pjs a{display:flex;flex-direction:column;text-decoration:none;font-size:15px;line-height:1.5;color:var(--soft)}
+.pjs img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;margin-bottom:14px}
+.pjs b{font:600 24px/1.12 "Cormorant Garamond",Georgia,serif;color:var(--ink);margin-bottom:4px}
+.pjs .see{margin-top:auto;padding-top:12px;font-weight:700;color:var(--goldt);text-decoration:underline;text-underline-offset:5px}
+.pjs .see::before{content:"";display:inline-block;margin-inline-end:9px;border:5px solid transparent;border-inline-start:8px solid currentColor;border-inline-end:0}
+.pjs a:hover b{color:var(--goldt)}.pjs a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.pjmore{max-width:none;margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+[dir=rtl] .pjs b{font-family:Amiri,Georgia,serif}
+@media(max-width:1000px){.pjs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 14px;scroll-padding-inline:max(5vw,16px);scrollbar-width:thin;scrollbar-color:#C8A96A var(--line)}.pjs a{flex:0 0 min(70vw,300px);scroll-snap-align:start}}
+</style>
+<section class="band sig-band" id="projects">
+  <div class="wrap">
+    <div class="eye" data-p="0">Private presentations</div>
+    <h2 data-p="1">Five residences to discover</h2>
+    <p class="lead" data-p="2">For each one: a short film, the key facts and a brochure to keep or share.</p>
+    <div class="pjs">
+      <a href="/projects/four-seasons-saadiyat-beach/"><img src="img/projects/four-seasons-saadiyat-beach-card.jpg" alt="Two residential buildings facing a long pool lined with palms" width="720" height="900" loading="lazy"><b>Four Seasons Private Residences</b><bdi>Saadiyat Beach, Abu Dhabi</bdi><span class="see" data-p="3">Watch the film</span></a>
+      <a href="/projects/vela-viento/"><img src="img/projects/vela-viento-card.jpg" alt="Curved terraces at dusk with the Burj Khalifa beyond" width="720" height="900" loading="lazy"><b>Vela Viento</b><bdi>Dubai Canal, Dubai</bdi><span class="see" data-p="3">Watch the film</span></a>
+      <a href="/projects/st-regis-dubai-islands/"><img src="img/projects/st-regis-dubai-islands-card.jpg" alt="Private balcony over the coast at sunrise" width="720" height="900" loading="lazy"><b>The St. Regis Residences</b><bdi>Dubai Islands, Dubai</bdi><span class="see" data-p="3">Watch the film</span></a>
+      <a href="/projects/address-residences-al-maryah/"><img src="img/projects/address-residences-al-maryah-card.jpg" alt="Curved, lit balconies of the tower above the water at dusk" width="720" height="900" loading="lazy"><b>Address Residences</b><bdi>Al Maryah Island, Abu Dhabi</bdi><span class="see" data-p="3">Watch the film</span></a>
+      <a href="/projects/address-villas-tierra/"><img src="img/projects/address-villas-tierra-card.jpg" alt="White villas beside a canal at dusk" width="720" height="900" loading="lazy"><b>Address Villas Tierra</b><bdi>Dubai</bdi><span class="see" data-p="3">Watch the film</span></a>
+    </div>
+    <p class="pjmore"><a class="ask" href="#residences" data-p="4">More residences in my portfolio</a></p>
+  </div>
+</section>
+<script>
+{
+  const T = {"en": ["Private presentations", "Five residences to discover", "For each one: a short film, the key facts and a brochure to keep or share.", "Watch the film", "More residences in my portfolio"], "fr": ["Présentations privées", "Cinq résidences à découvrir", "Pour chacune : un court film, l’essentiel et une brochure à garder ou à partager.", "Voir le film", "D’autres résidences de mon portefeuille"], "es": ["Presentaciones privadas", "Cinco residencias por descubrir", "De cada una: un breve vídeo, los datos clave y un folleto para guardar o compartir.", "Ver el vídeo", "Más residencias de mi cartera"], "pt": ["Apresentações privadas", "Cinco residências para descobrir", "Para cada uma: um filme curto, os dados essenciais e uma brochura para guardar ou compartilhar.", "Ver o filme", "Mais residências do meu portfólio"], "it": ["Presentazioni private", "Cinque residenze da scoprire", "Per ciascuna: un breve film, i dati essenziali e una brochure da conservare o condividere.", "Guarda il film", "Altre residenze del mio portafoglio"], "de": ["Private Präsentationen", "Fünf Residenzen zum Entdecken", "Zu jeder: ein kurzer Film, die wichtigsten Fakten und eine Broschüre zum Behalten oder Teilen.", "Film ansehen", "Weitere Residenzen aus meinem Portfolio"], "ro": ["Prezentări private", "Cinci reședințe de descoperit", "Pentru fiecare: un film scurt, datele esențiale și o broșură de păstrat sau de trimis.", "Vedeți filmul", "Alte reședințe din portofoliul meu"], "ru": ["Частные презентации", "Пять резиденций, которые стоит увидеть", "О каждой: короткий фильм, главные факты и брошюра, которую можно сохранить или переслать.", "Смотреть фильм", "Другие резиденции из моего портфолио"], "ar": ["عروض خاصة", "خمسة مساكن تستحق الاكتشاف", "لكل منها: فيلم قصير وأهم المعلومات وكتيّب للاحتفاظ به أو مشاركته.", "شاهد الفيلم", "مساكن أخرى ضمن محفظتي"], "hi": ["निजी प्रस्तुतियाँ", "पाँच आवास, क़रीब से", "हर एक के लिए: छोटी फ़िल्म, मुख्य तथ्य और रखने या साझा करने के लिए ब्रोशर।", "फ़िल्म देखें", "मेरे पोर्टफ़ोलियो के और आवास"], "zh": ["私人介绍", "五处值得探索的住宅", "每处均附短片、关键信息以及可保存或分享的宣传册。", "观看短片", "我的更多住宅项目"], "ja": ["プライベートプレゼンテーション", "厳選した5つのレジデンス", "それぞれに短い動画、主な情報、保存や共有ができるパンフレットをご用意しました。", "動画を見る", "その他の取扱レジデンス"]};
+  const say = () => { const t = T[document.documentElement.lang] || T.en; document.querySelectorAll('#projects [data-p]').forEach(e => { e.textContent = t[e.dataset.p]; }); };
+  new MutationObserver(say).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+}
+</script>
 
 <section class="band dark" id="services">
   <div class="wrap">
@@ -1279,7 +1315,7 @@ try { const c = localStorage.getItem('currency'); if (Object.hasOwn(FX.per, c)) 
     ['img/area-abudhabi.jpg','Aerial view of Saadiyat Island and its museums','Abu Dhabi','Saadiyat Island, Yas Island, Al Reem Island and the capital’s waterfront and golf-side residences.'],
     ['img/area-rak.jpg','Resort tower and marina on Al Marjan Island at sunset','Ras Al Khaimah','Al Marjan Island’s branded beach residences, and the emirate’s fast-growing coastline.']
   ];
-  const brands = ['Baccarat Residences','Four Seasons Private Residences Abu Dhabi','Dorchester Collection by Omniyat','Mondrian Al Marjan Island','JW Marriott Residences Yas Island','Waterfront by Missoni','Cavalli Casa Tower','Solaya'];
+  const brands = ['Baccarat Residences','Four Seasons Private Residences Abu Dhabi','Dorchester Collection by Omniyat','Mondrian Al Marjan Island','JW Marriott Residences Yas Island','Waterfront by Missoni','Cavalli Casa Tower','Solaya','Address Residences Al Maryah Island','The St. Regis Residences Dubai Islands','Address Villas Tierra'];
   const gal = [
     ['img/baccarat-pool.jpg','Rooftop pool terrace facing the Burj Khalifa','Baccarat Residences','Downtown Dubai'],
     ['img/sky-villa-rak.jpg','Sky villa living room with a double-height window and sea view','Sky villas','Al Marjan Island, Ras Al Khaimah'],
