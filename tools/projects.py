@@ -1,7 +1,7 @@
 """Builds the project pages (projects/<slug>/index.html) from the texts below.
 
 Run from the repository root:  python3 tools/projects.py
-Films live in video/, photos in img/projects/, brochures in brochures/.
+Films live in video/, photos in img/projects/, brochures in brochures/ (see tools/brochures.py).
 """
 import html, json, pathlib
 from urllib.parse import quote
@@ -16,7 +16,13 @@ T = {
  'back': ['All residences','Toutes les résidences','Todas las residencias','Todas as residências','Tutte le residenze','Alle Residenzen','Toate reședințele','Все резиденции','جميع المساكن','सभी आवास','所有住宅','すべてのレジデンス'],
  'ask': ['Ask on WhatsApp','Me contacter sur WhatsApp','Preguntar por WhatsApp','Perguntar no WhatsApp','Chiedi su WhatsApp','Auf WhatsApp anfragen','Întrebați pe WhatsApp','Спросить в WhatsApp','استفسر عبر واتساب','WhatsApp पर पूछें','通过 WhatsApp 咨询','WhatsAppで問い合わせる'],
  'pdf': ['Download the brochure','Télécharger la brochure','Descargar el folleto','Baixar a brochura','Scarica la brochure','Broschüre herunterladen','Descarcă broșura','Скачать брошюру','تحميل الكتيّب','ब्रोशर डाउनलोड करें','下载宣传册','パンフレットをダウンロード'],
- 'pdfn': ['PDF in English','PDF en anglais','PDF en inglés','PDF em inglês','PDF in inglese','PDF auf Englisch','PDF în engleză','PDF на английском','ملف PDF بالإنجليزية','PDF अंग्रेज़ी में','英文 PDF','英語版PDF'],
+ 'blang': ['Brochure language','Langue de la brochure','Idioma del folleto','Idioma da brochura','Lingua della brochure','Sprache der Broschüre','Limba broșurii','Язык брошюры','لغة الكتيّب','ब्रोशर की भाषा','宣传册语言','パンフレットの言語'],
+ 'cur': ['Currency', 'Devise', 'Moneda', 'Moeda', 'Valuta', 'Währung', 'Monedă', 'Валюта', 'العملة', 'मुद्रा', '货币', '通貨'],
+ 'fx': ['Converted from AED for guidance only', 'Converti depuis l’AED, à titre indicatif', 'Convertido desde AED, a título orientativo', 'Convertido de AED, apenas como referência', 'Convertito da AED, a titolo indicativo', 'Aus AED umgerechnet, nur zur Orientierung', 'Convertit din AED, cu titlu orientativ', 'Пересчитано из AED, для ориентира', 'محوّل من الدرهم الإماراتي، للاسترشاد فقط', 'AED से परिवर्तित, केवल अनुमान के लिए', '由迪拉姆换算，仅供参考', 'AEDからの換算額（目安）'],
+ 'plans': ['Floor plans','Plans','Planos','Plantas','Planimetrie','Grundrisse','Planuri','Планировки','المخططات','फ़्लोर प्लान','户型图','間取り図'],
+ 'plann': ['Typical layouts. Final plans may differ.','Plans types. Les plans définitifs peuvent différer.','Distribuciones tipo. Los planos finales pueden variar.','Plantas típicas. As plantas finais podem variar.','Planimetrie tipo. I progetti definitivi possono variare.','Typische Grundrisse. Die endgültigen Pläne können abweichen.','Planuri tipice. Planurile finale pot diferi.','Типовые планировки. Окончательные планы могут отличаться.','مخططات نموذجية، وقد تختلف المخططات النهائية.','सामान्य नक़्शे। अंतिम नक़्शे अलग हो सकते हैं।','标准户型，最终图纸可能有所不同。','標準的な間取りです。最終図面と異なる場合があります。'],
+ 'scan': ['Scan to chat on WhatsApp','Scannez pour discuter sur WhatsApp','Escanee para chatear por WhatsApp','Escaneie para conversar no WhatsApp','Inquadri per scrivere su WhatsApp','Scannen und auf WhatsApp schreiben','Scanați pentru a scrie pe WhatsApp','Отсканируйте, чтобы написать в WhatsApp','امسح الرمز للمحادثة عبر واتساب','WhatsApp पर बात करने के लिए स्कैन करें','扫码通过 WhatsApp 联系','スキャンしてWhatsAppでチャット'],
+ 'pay': ['Original payment plan: 80% during construction and 20% at completion. The instalments up to June 2026 (40%) have passed, so a buyer today may need to pay them at the start.','Échéancier d’origine : 80 % pendant la construction et 20 % à la livraison. Les échéances jusqu’à juin 2026 (40 %) sont passées : un acheteur peut devoir les régler dès le départ.','Plan de pago original: 80 % durante la construcción y 20 % a la entrega. Los plazos hasta junio de 2026 (40 %) ya han vencido, por lo que un comprador podría tener que pagarlos al inicio.','Plano de pagamento original: 80% durante a construção e 20% na entrega. As parcelas até junho de 2026 (40%) já venceram; quem compra hoje pode ter de pagá-las no início.','Piano di pagamento originale: 80% durante la costruzione e 20% alla consegna. Le rate fino a giugno 2026 (40%) sono già scadute: chi acquista oggi potrebbe doverle versare all’inizio.','Ursprünglicher Zahlungsplan: 80 % während der Bauzeit und 20 % bei Fertigstellung. Die Raten bis Juni 2026 (40 %) sind bereits fällig gewesen und müssen heute eventuell zu Beginn gezahlt werden.','Planul de plată inițial: 80% în timpul construcției și 20% la finalizare. Ratele până în iunie 2026 (40%) au trecut, deci un cumpărător de azi le poate datora la început.','Первоначальный график: 80% во время строительства и 20% при сдаче. Сроки платежей до июня 2026 года (40%) прошли, поэтому сегодня их, возможно, придётся внести сразу.','خطة الدفع الأصلية: 80% أثناء البناء و20% عند الإنجاز. مضت مواعيد الأقساط حتى يونيو 2026 (40%)، وقد يحتاج المشتري اليوم إلى دفعها في البداية.','मूल भुगतान योजना: निर्माण के दौरान 80% और पूर्ण होने पर 20%। जून 2026 तक की किस्तों (40%) की तिथियाँ बीत चुकी हैं, इसलिए आज के ख़रीदार को इन्हें शुरुआत में देना पड़ सकता है।','原付款计划：建设期间支付 80%，竣工时支付 20%。截至 2026 年 6 月的分期款（40%）已到期，现在购买可能需在开始时支付。','当初の支払計画：建設中に80%、完成時に20%。2026年6月までの分割金（40%）は期日を過ぎているため、現在のご購入では最初にお支払いが必要な場合があります。'],
  'share': ['Share this page','Partager cette page','Compartir esta página','Compartilhar esta página','Condividi questa pagina','Seite teilen','Distribuie pagina','Поделиться страницей','مشاركة هذه الصفحة','यह पेज साझा करें','分享此页面','このページを共有'],
  'loc': ['Location','Emplacement','Ubicación','Localização','Posizione','Lage','Locație','Расположение','الموقع','स्थान','位置','所在地'],
  'homes': ['Homes','Logements','Viviendas','Unidades','Abitazioni','Wohneinheiten','Locuințe','Количество домов','عدد الوحدات','घरों की संख्या','住宅数量','戸数'],
@@ -86,9 +92,9 @@ P = [
   desc='Beach mansions, villas and apartments by Four Seasons on Saadiyat Beach, Abu Dhabi. Film, sizes, prices and brochure, presented by Franck Kuete.',
   h=['Private homes between the dunes and the sea','Des demeures privées entre les dunes et la mer','Hogares privados entre las dunas y el mar','Casas privadas entre as dunas e o mar','Case private tra le dune e il mare','Private Residenzen zwischen Dünen und Meer','Locuințe private între dune și mare','Частные дома между дюнами и морем','منازل خاصة بين الكثبان والبحر','टीलों और समुद्र के बीच निजी घर','沙丘与大海之间的私人住宅','砂丘と海のあいだのプライベートレジデンス'],
   p=['Beach mansions, villas and apartments line the natural shore of Saadiyat Island. Residents step straight onto the beach, and Four Seasons looks after the homes and the shared spaces.','Manoirs de plage, villas et appartements bordent le rivage naturel de l’île de Saadiyat. Les résidents ont un accès direct à la plage, et Four Seasons prend soin des logements et des espaces communs.','Mansiones, villas y apartamentos bordean la costa natural de la isla de Saadiyat. Los residentes salen directamente a la playa y Four Seasons cuida de las viviendas y las zonas comunes.','Mansões de praia, villas e apartamentos acompanham a costa natural da Ilha de Saadiyat. Os moradores saem direto para a praia, e a Four Seasons cuida das casas e das áreas comuns.','Ville padronali, ville e appartamenti lungo la costa naturale dell’isola di Saadiyat. I residenti escono direttamente in spiaggia e Four Seasons si prende cura delle case e degli spazi comuni.','Strandanwesen, Villen und Apartments säumen die natürliche Küste von Saadiyat Island. Bewohner gehen direkt an den Strand, und Four Seasons kümmert sich um Häuser und Gemeinschaftsbereiche.','Conace pe plajă, vile și apartamente de-a lungul țărmului natural al insulei Saadiyat. Rezidenții ies direct pe plajă, iar Four Seasons are grijă de locuințe și de spațiile comune.','Особняки, виллы и апартаменты вдоль естественного берега острова Саадият. Жители выходят прямо на пляж, а Four Seasons заботится о домах и общих зонах.','قصور شاطئية وفلل وشقق على امتداد الساحل الطبيعي لجزيرة السعديات. يصل السكان مباشرة إلى الشاطئ، وتعتني فورسيزونز بالمنازل والمساحات المشتركة.','सादियात द्वीप के प्राकृतिक तट पर बीच मेंशन, विला और अपार्टमेंट। निवासी सीधे समुद्र तट पर पहुँचते हैं, और Four Seasons घरों व साझा स्थानों की देखभाल करता है।','海滩豪邸、别墅与公寓沿萨迪亚特岛的天然海岸而建。住户可直达海滩，Four Seasons 负责照料住宅与公共空间。','サディヤット島の自然の海岸線に、ビーチマンション、ヴィラ、アパートメントが並びます。ビーチへは直接アクセスでき、住まいと共用部はFour Seasonsが管理します。'],
-  facts=[('brand','Four Seasons'),('arch','Killa Design'),('down','5%')], table='prices', cols=['beds','area','price'],
-  rows=[['5','1,621 m²|17,451 sq ft','AED 69,900,000|≈ €17.8M'],['6','1,859 m²|20,008 sq ft','AED 107,000,000|≈ €27.3M']],
-  note=['Two villas, at prices seen on 24 December 2026 and subject to availability. Other homes on request. Euro amounts at €1 = AED 3.92.','Deux villas, aux prix relevés le 24 décembre 2026, sous réserve de disponibilité. Autres biens sur demande. Montants en euros à 1 € = 3,92 AED.','Dos villas, a precios vistos el 24 de diciembre de 2026 y sujetos a disponibilidad. Otras viviendas a petición. Importes en euros a 1 € = 3,92 AED.','Duas villas, com preços vistos em 24 de dezembro de 2026 e sujeitos à disponibilidade. Outras unidades sob consulta. Valores em euros a € 1 = AED 3,92.','Due ville, a prezzi rilevati il 24 dicembre 2026 e soggetti a disponibilità. Altre abitazioni su richiesta. Importi in euro a 1 € = 3,92 AED.','Zwei Villen zu Preisen vom 24. Dezember 2026, vorbehaltlich Verfügbarkeit. Weitere Objekte auf Anfrage. Eurobeträge zu 1 € = 3,92 AED.','Două vile, la prețurile văzute pe 24 decembrie 2026, în limita disponibilității. Alte locuințe la cerere. Sume în euro la 1 € = 3,92 AED.','Две виллы по ценам на 24 декабря 2026 года, при наличии. Другие варианты по запросу. Суммы в евро по курсу 1 € = 3,92 AED.','فيلتان بأسعار مسجلة في 24 ديسمبر 2026 وحسب التوفر. وحدات أخرى عند الطلب. المبالغ باليورو على أساس 1 يورو = 3.92 درهم.','दो विला, 24 दिसंबर 2026 को देखी गई क़ीमतों पर, उपलब्धता के अधीन। अन्य घर अनुरोध पर। यूरो राशि €1 = AED 3.92 पर।','两套别墅，价格为 2026 年 12 月 24 日所见，视供应情况而定。其他房源请咨询。欧元金额按 1 欧元 = 3.92 迪拉姆计算。','2026年12月24日時点の価格のヴィラ2戸（空き状況によります）。その他の住戸はお問い合わせください。ユーロ換算は1ユーロ＝3.92 AED。'],
+  facts=[('brand','Four Seasons'),('arch','Killa Design'),('down','5%')], table='prices', cols=['beds','area','price','down'],
+  rows=[['5','1,621 m²|17,451 sq ft',69_900_000,3_495_000],['6','1,859 m²|20,008 sq ft',107_000_000,5_350_000]],
+  note=['Two villas, at prices seen on 24 December 2026 and subject to availability. Other homes on request.','Deux villas, aux prix relevés le 24 décembre 2026, sous réserve de disponibilité. Autres biens sur demande.','Dos villas, a precios vistos el 24 de diciembre de 2026 y sujetos a disponibilidad. Otras viviendas a petición.','Duas villas, com preços vistos em 24 de dezembro de 2026 e sujeitos à disponibilidade. Outras unidades sob consulta.','Due ville, a prezzi rilevati il 24 dicembre 2026 e soggetti a disponibilità. Altre abitazioni su richiesta.','Zwei Villen zu Preisen vom 24. Dezember 2026, vorbehaltlich Verfügbarkeit. Weitere Objekte auf Anfrage.','Două vile, la prețurile văzute pe 24 decembrie 2026, în limita disponibilității. Alte locuințe la cerere.','Две виллы по ценам на 24 декабря 2026 года, при наличии. Другие варианты по запросу.','فيلتان بأسعار مسجلة في 24 ديسمبر 2026 وحسب التوفر. وحدات أخرى عند الطلب.','दो विला, 24 दिसंबर 2026 को देखी गई क़ीमतों पर, उपलब्धता के अधीन। अन्य घर अनुरोध पर।','两套别墅，价格为 2026 年 12 月 24 日所见，视供应情况而定。其他房源请咨询。','2026年12月24日時点の価格のヴィラ2戸（空き状況によります）。その他の住戸はお問い合わせください。'],
   amen=['beach','pools','spa','gym','yoga','tennis','golf','cinema','cigar','conc24','valet','house'],
   far=[(5,'Saadiyat Beach Golf Club'),(10,'Louvre Abu Dhabi, Guggenheim Abu Dhabi'),(15,'NYU Abu Dhabi, Harrow International'),(20,'Yas Island, Al Maryah Island'),(25,'Zayed International Airport')],
   lic='Four Seasons Hotels Limited', hero='Two residential buildings facing a long pool lined with palms',
@@ -126,8 +132,8 @@ P = [
   h=['Private homes among the canals','Des maisons privées au fil des canaux','Hogares privados entre canales','Casas privadas entre canais','Case private tra i canali','Private Häuser zwischen Kanälen','Locuințe private printre canale','Частные дома среди каналов','منازل خاصة بين القنوات','नहरों के बीच निजी घर','运河之间的私人住宅','運河に囲まれたプライベートヴィラ'],
   p=['Stand-alone villas, each on its own plot, sit among winding canals, green spaces and a lagoon you can swim in, southeast of central Dubai. The typical plans show a pool, a garage and a lift in every villa type.','Des villas individuelles, chacune sur son terrain, entre canaux sinueux, espaces verts et un lagon où l’on se baigne, au sud-est du centre de Dubaï. Les plans types montrent une piscine, un garage et un ascenseur dans chaque modèle.','Villas independientes, cada una en su parcela, entre canales sinuosos, zonas verdes y una laguna apta para el baño, al sureste del centro de Dubái. Los planos tipo muestran piscina, garaje y ascensor en todos los modelos.','Villas independentes, cada uma em seu terreno, entre canais sinuosos, áreas verdes e uma lagoa para banho, a sudeste do centro de Dubai. As plantas típicas mostram piscina, garagem e elevador em todos os modelos.','Ville indipendenti, ciascuna sul proprio lotto, tra canali sinuosi, spazi verdi e una laguna balneabile, a sud-est del centro di Dubai. Le planimetrie tipo mostrano piscina, garage e ascensore in ogni modello.','Freistehende Villen auf eigenem Grundstück, zwischen gewundenen Kanälen, Grünflächen und einer Badelagune südöstlich des Zentrums von Dubai. Die typischen Grundrisse zeigen Pool, Garage und Aufzug bei jedem Villentyp.','Vile individuale, fiecare pe terenul ei, printre canale șerpuite, spații verzi și o lagună în care se poate înota, la sud-est de centrul Dubaiului. Planurile tipice arată piscină, garaj și lift la fiecare model.','Отдельно стоящие виллы на собственных участках среди извилистых каналов, зелени и лагуны для купания, к юго-востоку от центра Дубая. На типовых планах у каждой виллы есть бассейн, гараж и лифт.','فلل مستقلة، كل منها على قطعة أرض خاصة، بين قنوات متعرجة ومساحات خضراء وبحيرة للسباحة جنوب شرق وسط دبي. تُظهر المخططات النموذجية مسبحًا ومرآبًا ومصعدًا في كل نوع.','मध्य दुबई के दक्षिण-पूर्व में घुमावदार नहरों, हरियाली और तैरने योग्य लैगून के बीच, अपने-अपने भूखंड पर स्वतंत्र विला। सामान्य नक़्शों में हर विला प्रकार में पूल, गैराज और लिफ़्ट है।','独栋别墅各有专属地块，坐落于迪拜市中心东南方，环绕蜿蜒运河、绿地与可游泳的泻湖。标准户型图显示每种别墅均设泳池、车库和电梯。','ドバイ中心部の南東、曲がりくねる運河と緑、泳げるラグーンのあいだに、それぞれ専用の敷地を持つ独立型ヴィラが並びます。標準プランではどのタイプにもプール、ガレージ、エレベーターがあります。'],
   facts=[('homes','487'),('beds','4–6'),('brand','Address Hotels + Resorts'),('done','06/2029')], table='prices', cols=['beds','built','plot','launch'],
-  rows=[['4','677 m²|7,287 sq ft','852 m²|9,174 sq ft','AED 13.16M|≈ €3.36M'],['5','878 m²|9,454 sq ft','1,046 m²|11,254 sq ft','AED 13.86M|≈ €3.54M'],['6','1,197 m²|12,886 sq ft','1,556 m²|16,746 sq ft','AED 24.4M|≈ €6.22M']],
-  note=['These are starting prices from the original launch, not today’s asking prices. Ask me for current prices and the villas still available, including resales. Euro amounts at €1 = AED 3.92, 24 December 2026.','Il s’agit des prix de départ du lancement initial, pas des prix actuels. Demandez-moi les prix du jour et les villas encore disponibles, reventes comprises. Montants en euros à 1 € = 3,92 AED, 24 décembre 2026.','Son precios iniciales del lanzamiento original, no los actuales. Pregúnteme por los precios de hoy y las villas disponibles, incluidas las reventas. Importes en euros a 1 € = 3,92 AED, 24 de diciembre de 2026.','São os preços iniciais do lançamento original, não os atuais. Pergunte-me pelos preços de hoje e pelas villas disponíveis, incluindo revendas. Valores em euros a € 1 = AED 3,92, 24 de dezembro de 2026.','Sono i prezzi di partenza del lancio originale, non quelli attuali. Mi chieda i prezzi di oggi e le ville ancora disponibili, rivendite comprese. Importi in euro a 1 € = 3,92 AED, 24 dicembre 2026.','Dies sind die Startpreise vom ursprünglichen Verkaufsbeginn, nicht die heutigen Angebotspreise. Fragen Sie mich nach aktuellen Preisen und verfügbaren Villen, auch im Wiederverkauf. Eurobeträge zu 1 € = 3,92 AED, 24. Dezember 2026.','Acestea sunt prețurile de pornire de la lansarea inițială, nu cele de azi. Întrebați-mă de prețurile actuale și vilele disponibile, inclusiv revânzări. Sume în euro la 1 € = 3,92 AED, 24 decembrie 2026.','Это стартовые цены первоначального запуска, а не сегодняшние. Спросите меня об актуальных ценах и доступных виллах, включая перепродажу. Суммы в евро по курсу 1 € = 3,92 AED, 24 декабря 2026 года.','هذه أسعار البداية عند الإطلاق الأصلي وليست الأسعار الحالية. اسألني عن الأسعار الحالية والفلل المتاحة، بما فيها إعادة البيع. المبالغ باليورو على أساس 1 يورو = 3.92 درهم، 24 ديسمبر 2026.','ये मूल लॉन्च की शुरुआती क़ीमतें हैं, आज की नहीं। मौजूदा क़ीमतों और उपलब्ध विला, रीसेल सहित, के बारे में मुझसे पूछें। यूरो राशि €1 = AED 3.92 पर, 24 दिसंबर 2026।','以上为最初发售时的起价，并非当前报价。请向我咨询最新价格及仍可购买的别墅，包括转售房源。欧元金额按 1 欧元 = 3.92 迪拉姆计算，2026 年 12 月 24 日。','これは発売当初の開始価格で、現在の売出価格ではありません。最新価格と、転売を含む購入可能なヴィラはお問い合わせください。ユーロ換算は1ユーロ＝3.92 AED（2026年12月24日）。'],
+  rows=[['4','677 m²|7,287 sq ft','852 m²|9,174 sq ft',13_160_000],['5','878 m²|9,454 sq ft','1,046 m²|11,254 sq ft',13_860_000],['6','1,197 m²|12,886 sq ft','1,556 m²|16,746 sq ft',24_400_000]],
+  note=['These are starting prices from the original launch, not today’s asking prices. Ask me for current prices and the villas still available, including resales.','Il s’agit des prix de départ du lancement initial, pas des prix actuels. Demandez-moi les prix du jour et les villas encore disponibles, reventes comprises.','Son precios iniciales del lanzamiento original, no los actuales. Pregúnteme por los precios de hoy y las villas disponibles, incluidas las reventas.','São os preços iniciais do lançamento original, não os atuais. Pergunte-me pelos preços de hoje e pelas villas disponíveis, incluindo revendas.','Sono i prezzi di partenza del lancio originale, non quelli attuali. Mi chieda i prezzi di oggi e le ville ancora disponibili, rivendite comprese.','Dies sind die Startpreise vom ursprünglichen Verkaufsbeginn, nicht die heutigen Angebotspreise. Fragen Sie mich nach aktuellen Preisen und verfügbaren Villen, auch im Wiederverkauf.','Acestea sunt prețurile de pornire de la lansarea inițială, nu cele de azi. Întrebați-mă de prețurile actuale și vilele disponibile, inclusiv revânzări.','Это стартовые цены первоначального запуска, а не сегодняшние. Спросите меня об актуальных ценах и доступных виллах, включая перепродажу.','هذه أسعار البداية عند الإطلاق الأصلي وليست الأسعار الحالية. اسألني عن الأسعار الحالية والفلل المتاحة، بما فيها إعادة البيع.','ये मूल लॉन्च की शुरुआती क़ीमतें हैं, आज की नहीं। मौजूदा क़ीमतों और उपलब्ध विला, रीसेल सहित, के बारे में मुझसे पूछें।','以上为最初发售时的起价，并非当前报价。请向我咨询最新价格及仍可购买的别墅，包括转售房源。','これは発売当初の開始価格で、現在の売出価格ではありません。最新価格と、転売を含む購入可能なヴィラはお問い合わせください。'],
   amen=['lagoon','club','spa','sport','tracks','parks','shops'], far=None, lic=None,
   hero='White villas beside a canal at dusk',
   pics=['A turquoise canal winding between the villas','Villa and pool at dusk','Living room open to the garden','Dining room facing the water','Terrace with a fire pit by the canal']),
@@ -147,20 +153,26 @@ def page(p):
         return f'<span data-t="{key}">{E(used[key][0])}</span>'
 
     def two(v):
+        if isinstance(v, int):
+            return f'<bdi data-aed="{v}">AED {v:,}</bdi><small><bdi></bdi></small>'
         a, _, b = v.partition('|')
         return f'<bdi>{E(a)}</bdi>' + (f'<small><bdi>{E(b)}</bdi></small>' if b else '')
 
     url, img = f'{SITE}/projects/{p["slug"]}/', f'/img/projects/{p["slug"]}'
     full = f'{p["name"]}, {p["place"]}'
     wa = 'https://wa.me/971585776984?text=' + quote(f'Hello Franck, I would like to know more about {full}.\n\nSent from {url}')
-    pdf = f'/brochures/{p["slug"]}.pdf'
-    mb = pathlib.Path('.' + pdf).stat().st_size / 1e6
+    pdf = f'/brochures/{p["slug"]}'
+    priced = p['table'] == 'prices'
+    if priced and p['slug'] == 'address-villas-tierra':
+        note_pay = '<p class="note">' + t('pay') + '</p>'
+    else:
+        note_pay = ''
     facts = ''.join(f'<div><dt>{t(k)}</dt><dd><bdi>{E(v)}</bdi></dd></div>' for k, v in [('loc', p['place'])] + p['facts'])
     note = t('note', p['note']) if p['note'] else t('req')
     if p['table']:
         head = ''.join(f'<th scope="col">{t(c)}</th>' for c in p['cols'])
         body = ''.join('<tr>' + ''.join(f'<td>{two(v)}</td>' for v in r) + '</tr>' for r in p['rows'])
-        sizes = f'<section class="band dark"><div class="wrap"><h2>{t(p["table"])}</h2><div class="tb" tabindex="0"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div><p class="note">{note}</p></div></section>'
+        sizes = f'<section class="band dark"><div class="wrap"><h2>{t(p["table"])}</h2><div class="tb" tabindex="0"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div><p class="note">{note}</p>{note_pay}<p class="note" id="rate" hidden><span>{t("fx")}</span> · <bdi></bdi></p></div></section>'
     else:
         sizes = ''
     pics = ''.join(f'<img src="{img}-{i}.jpg" alt="{E(a)}" loading="lazy">' for i, a in enumerate(p['pics'], 1))
@@ -184,8 +196,8 @@ def page(p):
 <section class="band"><div class="wrap story">
   <video controls playsinline preload="none" poster="{img}-film.jpg" width="720" height="1280" aria-label="Film: {E(full)}"><source src="/video/{p['slug']}.mp4" type="video/mp4"></video>
   <div><h2>{t('h', p['h'])}</h2><p class="lead">{t('p', p['p'])}</p><dl class="facts">{facts}</dl>
-  <div class="btns"><a class="btn main" href="{E(wa)}">{WA}{t('ask')}</a><a class="btn" href="{pdf}" download="{p['slug']}-franck-kuete.pdf">{t('pdf')}</a></div>
-  <p class="note">{t('pdfn')} · <bdi>{mb:.1f} MB</bdi></p>{'' if p['table'] else '<p class="note">' + note + '</p>'}</div>
+  <div class="btns"><a class="btn main" href="{E(wa)}">{WA}{t('ask')}</a></div>
+  <div class="dl"><label>{t('blang')}<select id="blang" autocomplete="off">{opts}</select></label><a class="btn" id="pdf" data-base="{pdf}" href="{pdf}.pdf" download>{t('pdf')}</a></div>{'' if p['table'] else '<p class="note">' + note + '</p>'}</div>
 </div></section>
 {sizes}
 <section class="band sand"><div class="wrap"><h2>{t('pics')}</h2><div class="pics">{pics}</div></div></section>
@@ -198,6 +210,7 @@ def page(p):
 </main>
 <footer><div class="wrap"><p>{legal}</p><p>© 2026 AureliabyFK · Franck Kuete · RERA BRN 78215 · <a href="/#privacy">aureliabyfk.com</a></p></div></footer>'''
     back = t('back')
+    t('cur')
     data = json.dumps({l: {k: v[i] for k, v in used.items()} for i, l in enumerate(LANGS)}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return f'''<!DOCTYPE html>
 <!-- Built by tools/projects.py. Change the texts there, then run it again. -->
@@ -218,7 +231,7 @@ def page(p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/projects/project.css?v=2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AureliabyFK">
 <meta property="og:url" content="{url}">
@@ -233,20 +246,25 @@ def page(p):
 <body>
 <header><div class="wrap"><a class="logo" href="/" aria-label="AureliabyFK, home"><span class="mono">FK</span><span>Aurelia<i>by</i>FK</span></a>
 <a class="back" href="/#projects">{back}</a>
+<select id="cur" aria-label="Currency"><option>AED</option><option>USD</option><option>EUR</option></select>
 <select id="lang" aria-label="Language">{opts}</select></div></header>
 {main}
 <script id="words" type="application/json">{data}</script>
-<script src="/projects/project.js"></script>
+<script src="/projects/project.js?v=2"></script>
 </body>
 </html>
 '''
 
 
-for p in P:
+def build():
+  for p in P:
     d = pathlib.Path('projects') / p['slug']
     d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(page(p), encoding='utf-8')
+  urls = [(SITE + '/', '1.0')] + [(f'{SITE}/projects/{p["slug"]}/', '0.8') for p in P]
+  pathlib.Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>{r}</priority></url>\n' for u, r in urls) + '</urlset>\n')
+  print(len(P), 'pages')
 
-urls = [(SITE + '/', '1.0')] + [(f'{SITE}/projects/{p["slug"]}/', '0.8') for p in P]
-pathlib.Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>{r}</priority></url>\n' for u, r in urls) + '</urlset>\n')
-print(len(P), 'pages')
+
+if __name__ == '__main__':
+    build()
